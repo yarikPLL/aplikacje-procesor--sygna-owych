@@ -11,8 +11,8 @@
 
 #include "codec/codec_v1_0.h"
 
-#define N_FFT 512;
-#define Nmaska 511;
+#define N_FFT 512
+#define Nmaska 511
 
 int probka, N;
 
@@ -37,7 +37,10 @@ void przerwanie_rcv()
     probka = Read_mcasp1_rcv();
     xs[n] = (short)probka;
     n++; n &= Nmaska;
-    
+    if (n==0)
+    {
+        a=1;
+    }
 
     Write_mcasp1_xmt(probka);
     Restart_mcasp1_if_error(); // This must be the last line of the ISR
