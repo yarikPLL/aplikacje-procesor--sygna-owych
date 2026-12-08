@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?fileVersion 4.0.0?><cproject storage_type_id="org.eclipse.cdt.core.XmlProjectDescriptionStorage">
+    <storageModule moduleId="org.eclipse.cdt.core.settings">
+        <cconfiguration id="com.ti.ccstudio.buildDefinitions.C6000.Debug.1129151783">
+            <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.ti.ccstudio.buildDefinitions.C6000.Debug.1129151783" moduleId="org.eclipse.cdt.core.settings" name="Debug">
+                <macros>
+                    <stringMacro name="COM_TI_CTOOLSLIB_INSTALL_DIR" type="VALUE_PATH_DIR" value="${XDC_CG_ROOT}"/>
+                </macros>
+                <externalSettings/>
+                <extensions>
+                    <extension id="com.ti.ccstudio.binaryparser.CoffParser" point="org.eclipse.cdt.core.BinaryParser"/>
+                    <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.CoffErrorParser" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="org.eclipse.rtsc.xdctools.parsers.ErrorParser" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.AsmErrorParser" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.LinkErrorParser" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="com.ti.ccs.errorparser.CompilerErrorParser_TI" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.CoffErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    <extension id="org.eclipse.rtsc.xdctools.parsers.ErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.AsmErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.LinkErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                </extensions>
+            </storageModule>
+            <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+                <configuration artifactExtension="out" artifactName="${ProjName}" buildProperties="" cleanCommand="${CG_CLEAN_CMD}" description="" errorParsers="org.eclipse.rtsc.xdctools.parsers.ErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.ti.ccstudio.errorparser.CoffErrorParser;com.ti.ccstudio.errorparser.AsmErrorParser;com.ti.ccstudio.errorparser.LinkErrorParser" id="com.ti.ccstudio.buildDefinitions.C6000.Debug.1129151783" name="Debug" parent="com.ti.ccstudio.buildDefinitions.C6000.Debug">
+                    <folderInfo id="com.ti.ccstudio.buildDefinitions.C6000.Debug.1129151783." name="/" resourcePath="">
+                        <toolChain id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.DebugToolchain.813135988" name="TI Build Tools" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.DebugToolchain" targetTool="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.linkerDebug.1847505735">
+                            <option id="com.ti.ccstudio.buildDefinitions.core.OPT_TAGS.1833788086" superClass="com.ti.ccstudio.buildDefinitions.core.OPT_TAGS" valueType="stringList">
+                                <listOptionValue value="DEVICE_CONFIGURATION_ID=TMS320C66XX.AM5728.IDK_AM572X"/>
+                                <listOptionValue value="DEVICE_CORE_ID="/>
+                                <listOptionValue value="DEVICE_ENDIANNESS=little"/>
+                                <listOptionValue value="OUTPUT_FORMAT=ELF"/>
+                                <listOptionValue value="CCS_MBS_VERSION=6.1.3"/>
+                                <listOptionValue value="RUNTIME_SUPPORT_LIBRARY=libc.a"/>
+                                <listOptionValue value="RTSC_MBS_VERSION=7.0.0"/>
+                                <listOptionValue value="XDC_VERSION=3.55.2.22_core"/>
+                                <listOptionValue value="EXPANDED_REPOS="/>
+                                <listOptionValue value="OUTPUT_TYPE=rtscApplication:executable"/>
+                                <listOptionValue value="PRODUCTS=com.ti.rtsc.openmp:2.6.3.00;com.ti.pdk.am57xx:1.0.21;com.ti.ctoolslib:2.2.0.00;com.ti.sdo.edma3:2.12.5;com.ti.rtsc.FrameworkComponents:3.40.2.07;ti.imglib.c66x:3.1.1.0;com.ti.rtsc.IPC:3.52.0.00;com.ti.rtsc.NDK:3.61.1.01;com.ti.rtsc.SYSBIOS:6.76.3.01;com.ti.uia:2.30.1.02;com.ti.rtsc.XDAIS:7.24.0.04;com.ti.rtsc.XDCtools:3.55.2.22_core;"/>
+                                <listOptionValue value="PRODUCT_MACRO_IMPORTS={&quot;com.ti.rtsc.openmp&quot;:[&quot;${COM_TI_OMP_INCLUDE_PATH}&quot;,&quot;${COM_TI_OMP_LIBRARY_PATH}&quot;,&quot;${COM_TI_OMP_LIBRARIES}&quot;,&quot;${COM_TI_OMP_SYMBOLS}&quot;,&quot;${COM_TI_OMP_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.pdk.am57xx&quot;:[&quot;${COM_TI_PDK_INCLUDE_PATH}&quot;,&quot;${COM_TI_PDK_LIBRARY_PATH}&quot;,&quot;${COM_TI_PDK_LIBRARIES}&quot;,&quot;${COM_TI_PDK_SYMBOLS}&quot;,&quot;${COM_TI_PDK_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.ctoolslib&quot;:[&quot;${COM_TI_CTOOLSLIB_INCLUDE_PATH}&quot;,&quot;${COM_TI_CTOOLSLIB_LIBRARY_PATH}&quot;,&quot;${COM_TI_CTOOLSLIB_LIBRARIES}&quot;,&quot;${COM_TI_CTOOLSLIB_SYMBOLS}&quot;,&quot;${COM_TI_CTOOLSLIB_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.sdo.edma3&quot;:[&quot;${COM_TI_EDMA3_LLD_INCLUDE_PATH}&quot;,&quot;${COM_TI_EDMA3_LLD_LIBRARY_PATH}&quot;,&quot;${COM_TI_EDMA3_LLD_LIBRARIES}&quot;,&quot;${COM_TI_EDMA3_LLD_SYMBOLS}&quot;,&quot;${COM_TI_EDMA3_LLD_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.rtsc.FrameworkComponents&quot;:[&quot;${COM_TI_FRAMEWORK_COMPONENTS_INCLUDE_PATH}&quot;,&quot;${COM_TI_FRAMEWORK_COMPONENTS_LIBRARY_PATH}&quot;,&quot;${COM_TI_FRAMEWORK_COMPONENTS_LIBRARIES}&quot;,&quot;${COM_TI_FRAMEWORK_COMPONENTS_SYMBOLS}&quot;,&quot;${COM_TI_FRAMEWORK_COMPONENTS_SYSCONFIG_MANIFEST}&quot;],&quot;ti.imglib.c66x&quot;:[&quot;${COM_TI_IMGLIB_C66X_INCLUDE_PATH}&quot;,&quot;${COM_TI_IMGLIB_C66X_LIBRARY_PATH}&quot;,&quot;${COM_TI_IMGLIB_C66X_LIBRARIES}&quot;,&quot;${COM_TI_IMGLIB_C66X_SYMBOLS}&quot;,&quot;${COM_TI_IMGLIB_C66X_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.rtsc.IPC&quot;:[&quot;${COM_TI_IPC_INCLUDE_PATH}&quot;,&quot;${COM_TI_IPC_LIBRARY_PATH}&quot;,&quot;${COM_TI_IPC_LIBRARIES}&quot;,&quot;${COM_TI_IPC_SYMBOLS}&quot;,&quot;${COM_TI_IPC_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.rtsc.NDK&quot;:[&quot;${COM_TI_NDK_INCLUDE_PATH}&quot;,&quot;${COM_TI_NDK_LIBRARY_PATH}&quot;,&quot;${COM_TI_NDK_LIBRARIES}&quot;,&quot;${COM_TI_NDK_SYMBOLS}&quot;,&quot;${COM_TI_NDK_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.rtsc.SYSBIOS&quot;:[&quot;${COM_TI_BIOS_INCLUDE_PATH}&quot;,&quot;${COM_TI_BIOS_LIBRARY_PATH}&quot;,&quot;${COM_TI_BIOS_LIBRARIES}&quot;,&quot;${COM_TI_BIOS_SYMBOLS}&quot;,&quot;${COM_TI_BIOS_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.uia&quot;:[&quot;${COM_TI_UIA_INCLUDE_PATH}&quot;,&quot;${COM_TI_UIA_LIBRARY_PATH}&quot;,&quot;${COM_TI_UIA_LIBRARIES}&quot;,&quot;${COM_TI_UIA_SYMBOLS}&quot;,&quot;${COM_TI_UIA_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.rtsc.XDAIS&quot;:[&quot;${COM_TI_XDAIS_INCLUDE_PATH}&quot;,&quot;${COM_TI_XDAIS_LIBRARY_PATH}&quot;,&quot;${COM_TI_XDAIS_LIBRARIES}&quot;,&quot;${COM_TI_XDAIS_SYMBOLS}&quot;,&quot;${COM_TI_XDAIS_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.rtsc.XDCtools&quot;:[&quot;${COM_TI_XDC_INCLUDE_PATH}&quot;,&quot;${COM_TI_XDC_LIBRARY_PATH}&quot;,&quot;${COM_TI_XDC_LIBRARIES}&quot;,&quot;${COM_TI_XDC_SYMBOLS}&quot;,&quot;${COM_TI_XDC_SYSCONFIG_MANIFEST}&quot;]}"/>
+                            </option>
+                            <option id="com.ti.ccstudio.buildDefinitions.core.OPT_CODEGEN_VERSION.219572244" superClass="com.ti.ccstudio.buildDefinitions.core.OPT_CODEGEN_VERSION" value="8.3.15" valueType="string"/>
+                            <targetPlatform id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.targetPlatformDebug.731931908" name="Platform" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.targetPlatformDebug"/>
+                            <builder buildPath="${BuildDirectory}" id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.builderDebug.1911288380" keepEnvironmentInBuildfile="false" name="GNU Make" parallelBuildOn="true" parallelizationNumber="optimal" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.builderDebug"/>
+                            <tool id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.compilerDebug.1846102496" name="C6000 Compiler" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.compilerDebug">
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DEFINE.1200148743" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DEFINE" valueType="definedSymbols">
+                                    <listOptionValue value="${COM_TI_OMP_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_PDK_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_CTOOLSLIB_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_EDMA3_LLD_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_FRAMEWORK_COMPONENTS_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_IMGLIB_C66X_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_IPC_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_NDK_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_BIOS_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_UIA_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_XDAIS_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_XDC_SYMBOLS}"/>
+                                    <listOptionValue value="am5728"/>
+                                    <listOptionValue value="SOC_AM572x"/>
+                                    <listOptionValue value="core1"/>
+                                </option>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.SILICON_VERSION.68974379" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.SILICON_VERSION" value="6600" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DEBUGGING_MODEL.1472049431" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DEBUGGING_MODEL" value="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DEBUGGING_MODEL.SYMDEBUG__DWARF" valueType="enumerated"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DIAG_WARNING.1910226295" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DIAG_WARNING" valueType="stringList">
+                                    <listOptionValue value="225"/>
+                                </option>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DISPLAY_ERROR_NUMBER.1864459053" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DISPLAY_ERROR_NUMBER" value="true" valueType="boolean"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DIAG_WRAP.133767056" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DIAG_WRAP" value="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DIAG_WRAP.off" valueType="enumerated"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.INCLUDE_PATH.1585260065" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.INCLUDE_PATH" valueType="includePath">
+                                    <listOptionValue value="${COM_TI_OMP_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_PDK_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_CTOOLSLIB_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_EDMA3_LLD_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_FRAMEWORK_COMPONENTS_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_IMGLIB_C66X_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_IPC_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_NDK_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_BIOS_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_UIA_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_XDAIS_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_XDC_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${PROJECT_ROOT}"/>
+                                    <listOptionValue value="${CG_TOOL_ROOT}/include"/>
+                                </option>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__C_SRCS.643014591" name="C Sources" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__C_SRCS"/>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__CPP_SRCS.280444678" name="C++ Sources" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__CPP_SRCS"/>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__ASM_SRCS.839067293" name="Assembly Sources" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__ASM_SRCS"/>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__ASM2_SRCS.485860553" name="Assembly Sources" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__ASM2_SRCS"/>
+                            </tool>
+                            <tool id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.linkerDebug.1847505735" name="C6000 Linker" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.linkerDebug">
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DEFINE.527690903" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DEFINE" valueType="definedSymbols">
+                                    <listOptionValue value="CORE1=1"/>
+                                </option>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.STACK_SIZE.267214656" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.STACK_SIZE" value="0x800" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.HEAP_SIZE.868970188" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.HEAP_SIZE" value="0x800" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.OUTPUT_FILE.506915858" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.OUTPUT_FILE" value="${ProjName}.out" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.MAP_FILE.761408482" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.MAP_FILE" value="${ProjName}.map" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.XML_LINK_INFO.1157353106" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.XML_LINK_INFO" value="${ProjName}_linkInfo.xml" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DISPLAY_ERROR_NUMBER.1347358115" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DISPLAY_ERROR_NUMBER" value="true" valueType="boolean"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DIAG_WRAP.1815418367" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DIAG_WRAP" value="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DIAG_WRAP.off" valueType="enumerated"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.SEARCH_PATH.932778040" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.SEARCH_PATH" valueType="libPaths">
+                                    <listOptionValue value="${COM_TI_OMP_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_PDK_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_CTOOLSLIB_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_EDMA3_LLD_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_FRAMEWORK_COMPONENTS_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_IMGLIB_C66X_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_IPC_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_NDK_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_BIOS_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_UIA_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_XDAIS_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_XDC_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${CG_TOOL_ROOT}/lib"/>
+                                    <listOptionValue value="${CG_TOOL_ROOT}/include"/>
+                                </option>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.LIBRARY.912692876" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.LIBRARY" valueType="libs">
+                                    <listOptionValue value="${COM_TI_OMP_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_PDK_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_CTOOLSLIB_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_EDMA3_LLD_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_FRAMEWORK_COMPONENTS_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_IMGLIB_C66X_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_IPC_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_NDK_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_BIOS_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_UIA_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_XDAIS_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_XDC_LIBRARIES}"/>
+                                    <listOptionValue value="libc.a"/>
+                                </option>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exeLinker.inputType__CMD_SRCS.2056721869" name="Linker Command Files" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exeLinker.inputType__CMD_SRCS"/>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exeLinker.inputType__CMD2_SRCS.773720194" name="Linker Command Files" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exeLinker.inputType__CMD2_SRCS"/>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exeLinker.inputType__GEN_CMDS.2053111019" name="Generated Linker Command Files" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exeLinker.inputType__GEN_CMDS"/>
+                            </tool>
+                            <tool id="com.ti.ccstudio.buildDefinitions.C6000_8.3.hex.295565732" name="C6000 Hex Utility" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.hex"/>
+                            <tool id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.1536706331" name="XDCtools" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool">
+                                <option id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.CODEGEN_TOOL_DIR.360027657" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.CODEGEN_TOOL_DIR" value="${CG_TOOL_ROOT}" valueType="string"/>
+                                <option id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.TARGET.1713360807" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.TARGET" value="ti.targets.elf.C66" valueType="string"/>
+                                <option id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.PLATFORM.1800639193" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.PLATFORM" value="ti.platforms.evmAM572X" valueType="string"/>
+                                <option id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.PLATFORM_RAW.276305906" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.PLATFORM_RAW" value="ti.platforms.evmAM572X" valueType="string"/>
+                                <option id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.BUILD_PROFILE.2067789915" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.BUILD_PROFILE" value="release" valueType="string"/>
+                                <option id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.XDC_PATH.129743587" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.XDC_PATH" valueType="stringList">
+                                    <listOptionValue value="${COM_TI_OMP_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${COM_TI_PDK_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${COM_TI_CTOOLSLIB_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${COM_TI_EDMA3_LLD_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${COM_TI_FRAMEWORK_COMPONENTS_CG_ROOT}/packages"/>
+                                    <listOptionValue value="${COM_TI_FRAMEWORK_COMPONENTS_CG_ROOT}/examples"/>
+                                    <listOptionValue value="${COM_TI_IMGLIB_C66X_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${COM_TI_IPC_CG_ROOT}/packages"/>
+                                    <listOptionValue value="${COM_TI_NDK_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${BIOS_CG_ROOT}/packages"/>
+                                    <listOptionValue value="${COM_TI_UIA_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${COM_TI_XDAIS_CG_ROOT}/packages"/>
+                                    <listOptionValue value="${COM_TI_XDAIS_CG_ROOT}/examples"/>
+                                    <listOptionValue value="${XDC_CG_ROOT}/packages"/>
+                                </option>
+                            </tool>
+                        </toolChain>
+                    </folderInfo>
+                    <sourceEntries>
+                        <entry excluding="src" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
+                    </sourceEntries>
+                </configuration>
+            </storageModule>
+            <storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
+        </cconfiguration>
+        <cconfiguration id="com.ti.ccstudio.buildDefinitions.C6000.Release.515036778">
+            <storageModule buildSystemId="org.eclipse.cdt.managedbuilder.core.configurationDataProvider" id="com.ti.ccstudio.buildDefinitions.C6000.Release.515036778" moduleId="org.eclipse.cdt.core.settings" name="Release">
+                <externalSettings/>
+                <extensions>
+                    <extension id="com.ti.ccstudio.binaryparser.CoffParser" point="org.eclipse.cdt.core.BinaryParser"/>
+                    <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.CoffErrorParser" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="org.eclipse.rtsc.xdctools.parsers.ErrorParser" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.AsmErrorParser" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.LinkErrorParser" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="com.ti.ccs.errorparser.CompilerErrorParser_TI" point="com.ti.ccs.project.ErrorParser"/>
+                    <extension id="org.eclipse.cdt.core.GmakeErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.CoffErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    <extension id="org.eclipse.rtsc.xdctools.parsers.ErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.AsmErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                    <extension id="com.ti.ccstudio.errorparser.LinkErrorParser" point="org.eclipse.cdt.core.ErrorParser"/>
+                </extensions>
+            </storageModule>
+            <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+                <configuration artifactExtension="out" artifactName="${ProjName}" buildProperties="" cleanCommand="${CG_CLEAN_CMD}" description="" errorParsers="org.eclipse.rtsc.xdctools.parsers.ErrorParser;org.eclipse.cdt.core.GmakeErrorParser;com.ti.ccstudio.errorparser.CoffErrorParser;com.ti.ccstudio.errorparser.AsmErrorParser;com.ti.ccstudio.errorparser.LinkErrorParser" id="com.ti.ccstudio.buildDefinitions.C6000.Release.515036778" name="Release" parent="com.ti.ccstudio.buildDefinitions.C6000.Release">
+                    <folderInfo id="com.ti.ccstudio.buildDefinitions.C6000.Release.515036778." name="/" resourcePath="">
+                        <toolChain id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.ReleaseToolchain.567423345" name="TI Build Tools" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.ReleaseToolchain" targetTool="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.linkerRelease.350846558">
+                            <option id="com.ti.ccstudio.buildDefinitions.core.OPT_TAGS.805292110" superClass="com.ti.ccstudio.buildDefinitions.core.OPT_TAGS" valueType="stringList">
+                                <listOptionValue value="DEVICE_CONFIGURATION_ID=TMS320C66XX.AM5728.IDK_AM572X"/>
+                                <listOptionValue value="DEVICE_CORE_ID="/>
+                                <listOptionValue value="DEVICE_ENDIANNESS=little"/>
+                                <listOptionValue value="OUTPUT_FORMAT=ELF"/>
+                                <listOptionValue value="CCS_MBS_VERSION=6.1.3"/>
+                                <listOptionValue value="RUNTIME_SUPPORT_LIBRARY=libc.a"/>
+                                <listOptionValue value="RTSC_MBS_VERSION=7.0.0"/>
+                                <listOptionValue value="XDC_VERSION=3.55.2.22_core"/>
+                                <listOptionValue value="EXPANDED_REPOS="/>
+                                <listOptionValue value="OUTPUT_TYPE=rtscApplication:executable"/>
+                                <listOptionValue value="PRODUCTS=com.ti.rtsc.openmp:2.6.3.00;com.ti.pdk.am57xx:1.0.21;com.ti.ctoolslib:2.2.0.00;com.ti.sdo.edma3:2.12.5;com.ti.rtsc.FrameworkComponents:3.40.2.07;ti.imglib.c66x:3.1.1.0;com.ti.rtsc.IPC:3.52.0.00;com.ti.rtsc.NDK:3.61.1.01;com.ti.rtsc.SYSBIOS:6.76.3.01;com.ti.uia:2.30.1.02;com.ti.rtsc.XDAIS:7.24.0.04;"/>
+                                <listOptionValue value="PRODUCT_MACRO_IMPORTS={&quot;com.ti.rtsc.openmp&quot;:[&quot;${COM_TI_OMP_INCLUDE_PATH}&quot;,&quot;${COM_TI_OMP_LIBRARY_PATH}&quot;,&quot;${COM_TI_OMP_LIBRARIES}&quot;,&quot;${COM_TI_OMP_SYMBOLS}&quot;,&quot;${COM_TI_OMP_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.pdk.am57xx&quot;:[&quot;${COM_TI_PDK_INCLUDE_PATH}&quot;,&quot;${COM_TI_PDK_LIBRARY_PATH}&quot;,&quot;${COM_TI_PDK_LIBRARIES}&quot;,&quot;${COM_TI_PDK_SYMBOLS}&quot;,&quot;${COM_TI_PDK_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.ctoolslib&quot;:[&quot;${COM_TI_CTOOLSLIB_INCLUDE_PATH}&quot;,&quot;${COM_TI_CTOOLSLIB_LIBRARY_PATH}&quot;,&quot;${COM_TI_CTOOLSLIB_LIBRARIES}&quot;,&quot;${COM_TI_CTOOLSLIB_SYMBOLS}&quot;,&quot;${COM_TI_CTOOLSLIB_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.sdo.edma3&quot;:[&quot;${COM_TI_EDMA3_LLD_INCLUDE_PATH}&quot;,&quot;${COM_TI_EDMA3_LLD_LIBRARY_PATH}&quot;,&quot;${COM_TI_EDMA3_LLD_LIBRARIES}&quot;,&quot;${COM_TI_EDMA3_LLD_SYMBOLS}&quot;,&quot;${COM_TI_EDMA3_LLD_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.rtsc.FrameworkComponents&quot;:[&quot;${COM_TI_FRAMEWORK_COMPONENTS_INCLUDE_PATH}&quot;,&quot;${COM_TI_FRAMEWORK_COMPONENTS_LIBRARY_PATH}&quot;,&quot;${COM_TI_FRAMEWORK_COMPONENTS_LIBRARIES}&quot;,&quot;${COM_TI_FRAMEWORK_COMPONENTS_SYMBOLS}&quot;,&quot;${COM_TI_FRAMEWORK_COMPONENTS_SYSCONFIG_MANIFEST}&quot;],&quot;ti.imglib.c66x&quot;:[&quot;${COM_TI_IMGLIB_C66X_INCLUDE_PATH}&quot;,&quot;${COM_TI_IMGLIB_C66X_LIBRARY_PATH}&quot;,&quot;${COM_TI_IMGLIB_C66X_LIBRARIES}&quot;,&quot;${COM_TI_IMGLIB_C66X_SYMBOLS}&quot;,&quot;${COM_TI_IMGLIB_C66X_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.rtsc.IPC&quot;:[&quot;${COM_TI_IPC_INCLUDE_PATH}&quot;,&quot;${COM_TI_IPC_LIBRARY_PATH}&quot;,&quot;${COM_TI_IPC_LIBRARIES}&quot;,&quot;${COM_TI_IPC_SYMBOLS}&quot;,&quot;${COM_TI_IPC_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.rtsc.NDK&quot;:[&quot;${COM_TI_NDK_INCLUDE_PATH}&quot;,&quot;${COM_TI_NDK_LIBRARY_PATH}&quot;,&quot;${COM_TI_NDK_LIBRARIES}&quot;,&quot;${COM_TI_NDK_SYMBOLS}&quot;,&quot;${COM_TI_NDK_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.rtsc.SYSBIOS&quot;:[&quot;${COM_TI_BIOS_INCLUDE_PATH}&quot;,&quot;${COM_TI_BIOS_LIBRARY_PATH}&quot;,&quot;${COM_TI_BIOS_LIBRARIES}&quot;,&quot;${COM_TI_BIOS_SYMBOLS}&quot;,&quot;${COM_TI_BIOS_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.uia&quot;:[&quot;${COM_TI_UIA_INCLUDE_PATH}&quot;,&quot;${COM_TI_UIA_LIBRARY_PATH}&quot;,&quot;${COM_TI_UIA_LIBRARIES}&quot;,&quot;${COM_TI_UIA_SYMBOLS}&quot;,&quot;${COM_TI_UIA_SYSCONFIG_MANIFEST}&quot;],&quot;com.ti.rtsc.XDAIS&quot;:[&quot;${COM_TI_XDAIS_INCLUDE_PATH}&quot;,&quot;${COM_TI_XDAIS_LIBRARY_PATH}&quot;,&quot;${COM_TI_XDAIS_LIBRARIES}&quot;,&quot;${COM_TI_XDAIS_SYMBOLS}&quot;,&quot;${COM_TI_XDAIS_SYSCONFIG_MANIFEST}&quot;]}"/>
+                            </option>
+                            <option id="com.ti.ccstudio.buildDefinitions.core.OPT_CODEGEN_VERSION.1360733401" superClass="com.ti.ccstudio.buildDefinitions.core.OPT_CODEGEN_VERSION" value="8.3.15" valueType="string"/>
+                            <targetPlatform id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.targetPlatformRelease.1096855336" name="Platform" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.targetPlatformRelease"/>
+                            <builder buildPath="${BuildDirectory}" id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.builderRelease.1726822993" keepEnvironmentInBuildfile="false" name="GNU Make" parallelBuildOn="true" parallelizationNumber="optimal" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.builderRelease"/>
+                            <tool id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.compilerRelease.12741875" name="C6000 Compiler" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.compilerRelease">
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DEFINE.1066032005" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DEFINE" valueType="definedSymbols">
+                                    <listOptionValue value="${COM_TI_OMP_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_PDK_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_CTOOLSLIB_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_EDMA3_LLD_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_FRAMEWORK_COMPONENTS_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_IMGLIB_C66X_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_IPC_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_NDK_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_BIOS_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_UIA_SYMBOLS}"/>
+                                    <listOptionValue value="${COM_TI_XDAIS_SYMBOLS}"/>
+                                    <listOptionValue value="am5728"/>
+                                    <listOptionValue value="core1"/>
+                                </option>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.SILICON_VERSION.76939195" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.SILICON_VERSION" value="6600" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DIAG_WARNING.1935679916" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DIAG_WARNING" valueType="stringList">
+                                    <listOptionValue value="225"/>
+                                </option>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DISPLAY_ERROR_NUMBER.110877307" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DISPLAY_ERROR_NUMBER" value="true" valueType="boolean"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DIAG_WRAP.16771141" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DIAG_WRAP" value="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.DIAG_WRAP.off" valueType="enumerated"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.INCLUDE_PATH.2014701028" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compilerID.INCLUDE_PATH" valueType="includePath">
+                                    <listOptionValue value="${COM_TI_OMP_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_PDK_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_CTOOLSLIB_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_EDMA3_LLD_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_FRAMEWORK_COMPONENTS_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_IMGLIB_C66X_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_IPC_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_NDK_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_BIOS_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_UIA_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${COM_TI_XDAIS_INCLUDE_PATH}"/>
+                                    <listOptionValue value="${PROJECT_ROOT}"/>
+                                    <listOptionValue value="${CG_TOOL_ROOT}/include"/>
+                                </option>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__C_SRCS.33145961" name="C Sources" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__C_SRCS"/>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__CPP_SRCS.1106063600" name="C++ Sources" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__CPP_SRCS"/>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__ASM_SRCS.2093627321" name="Assembly Sources" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__ASM_SRCS"/>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__ASM2_SRCS.1255194505" name="Assembly Sources" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.compiler.inputType__ASM2_SRCS"/>
+                            </tool>
+                            <tool id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.linkerRelease.350846558" name="C6000 Linker" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exe.linkerRelease">
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DEFINE.270745725" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DEFINE" valueType="definedSymbols">
+                                    <listOptionValue value="CORE1=1"/>
+                                </option>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.STACK_SIZE.108302154" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.STACK_SIZE" value="0x800" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.HEAP_SIZE.1712625682" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.HEAP_SIZE" value="0x800" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.OUTPUT_FILE.1965470230" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.OUTPUT_FILE" value="${ProjName}.out" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.MAP_FILE.917709722" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.MAP_FILE" value="${ProjName}.map" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.XML_LINK_INFO.2115793490" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.XML_LINK_INFO" value="${ProjName}_linkInfo.xml" valueType="string"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DISPLAY_ERROR_NUMBER.2087783985" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DISPLAY_ERROR_NUMBER" value="true" valueType="boolean"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DIAG_WRAP.1852597315" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DIAG_WRAP" value="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.DIAG_WRAP.off" valueType="enumerated"/>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.SEARCH_PATH.447843286" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.SEARCH_PATH" valueType="libPaths">
+                                    <listOptionValue value="${COM_TI_OMP_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_PDK_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_CTOOLSLIB_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_EDMA3_LLD_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_FRAMEWORK_COMPONENTS_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_IMGLIB_C66X_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_IPC_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_NDK_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_BIOS_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_UIA_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${COM_TI_XDAIS_LIBRARY_PATH}"/>
+                                    <listOptionValue value="${CG_TOOL_ROOT}/lib"/>
+                                    <listOptionValue value="${CG_TOOL_ROOT}/include"/>
+                                </option>
+                                <option id="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.LIBRARY.1292482737" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.linkerID.LIBRARY" valueType="libs">
+                                    <listOptionValue value="${COM_TI_OMP_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_PDK_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_CTOOLSLIB_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_EDMA3_LLD_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_FRAMEWORK_COMPONENTS_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_IMGLIB_C66X_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_IPC_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_NDK_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_BIOS_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_UIA_LIBRARIES}"/>
+                                    <listOptionValue value="${COM_TI_XDAIS_LIBRARIES}"/>
+                                    <listOptionValue value="libc.a"/>
+                                </option>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exeLinker.inputType__CMD_SRCS.135173505" name="Linker Command Files" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exeLinker.inputType__CMD_SRCS"/>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exeLinker.inputType__CMD2_SRCS.56079724" name="Linker Command Files" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exeLinker.inputType__CMD2_SRCS"/>
+                                <inputType id="com.ti.ccstudio.buildDefinitions.C6000_8.3.exeLinker.inputType__GEN_CMDS.221024586" name="Generated Linker Command Files" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.exeLinker.inputType__GEN_CMDS"/>
+                            </tool>
+                            <tool id="com.ti.ccstudio.buildDefinitions.C6000_8.3.hex.1011981652" name="C6000 Hex Utility" superClass="com.ti.ccstudio.buildDefinitions.C6000_8.3.hex"/>
+                            <tool id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.62963499" name="XDCtools" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool">
+                                <option id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.CODEGEN_TOOL_DIR.884772078" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.CODEGEN_TOOL_DIR" value="${CG_TOOL_ROOT}" valueType="string"/>
+                                <option id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.TARGET.1456331052" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.TARGET" value="ti.targets.elf.C66" valueType="string"/>
+                                <option id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.PLATFORM.1439543884" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.PLATFORM" value="ti.platforms.evmAM572X" valueType="string"/>
+                                <option id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.PLATFORM_RAW.639696152" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.PLATFORM_RAW" value="ti.platforms.evmAM572X" valueType="string"/>
+                                <option id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.BUILD_PROFILE.909907743" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.BUILD_PROFILE" value="release" valueType="string"/>
+                                <option id="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.XDC_PATH.1431336079" superClass="com.ti.rtsc.buildDefinitions.XDC_3.16.tool.XDC_PATH" valueType="stringList">
+                                    <listOptionValue value="${COM_TI_OMP_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${COM_TI_PDK_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${COM_TI_CTOOLSLIB_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${COM_TI_EDMA3_LLD_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${COM_TI_FRAMEWORK_COMPONENTS_CG_ROOT}/packages"/>
+                                    <listOptionValue value="${COM_TI_FRAMEWORK_COMPONENTS_CG_ROOT}/examples"/>
+                                    <listOptionValue value="${COM_TI_IMGLIB_C66X_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${COM_TI_IPC_CG_ROOT}/packages"/>
+                                    <listOptionValue value="${COM_TI_NDK_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${BIOS_CG_ROOT}/packages"/>
+                                    <listOptionValue value="${COM_TI_UIA_INSTALL_DIR}/packages"/>
+                                    <listOptionValue value="${COM_TI_XDAIS_CG_ROOT}/packages"/>
+                                    <listOptionValue value="${COM_TI_XDAIS_CG_ROOT}/examples"/>
+                                </option>
+                            </tool>
+                        </toolChain>
+                    </folderInfo>
+                    <sourceEntries>
+                        <entry excluding="src" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
+                    </sourceEntries>
+                </configuration>
+            </storageModule>
+            <storageModule moduleId="org.eclipse.cdt.core.externalSettings"/>
+        </cconfiguration>
+    </storageModule>
+    <storageModule moduleId="org.eclipse.cdt.core.LanguageSettingsProviders"/>
+    <storageModule moduleId="cdtBuildSystem" version="4.0.0">
+        <project id="abc.com.ti.ccstudio.buildDefinitions.C6000.ProjectType.664536984" name="C6000" projectType="com.ti.ccstudio.buildDefinitions.C6000.ProjectType"/>
+    </storageModule>
+    <storageModule moduleId="scannerConfiguration"/>
+    <storageModule moduleId="org.eclipse.cdt.make.core.buildtargets"/>
+</cproject>

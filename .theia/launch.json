@@ -1,0 +1,35 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "abc",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "abc",
+                "resourceId": "/abc"
+            },
+            "targetConfiguration": "${workspaceFolder}/abc/targetConfigs/IDK_AM572X.ccxml",
+            "connections": [
+                {
+                    "name": "Texas Instruments XDS2xx USB Debug Probe",
+                    "cores": [
+                        {
+                            "name": "C66xx_DSP1",
+                            "autoConnect": false
+                        },
+                        {
+                            "name": "CortexA15_0",
+                            "autoConnect": true
+                        }
+                    ]
+                }
+            ],
+            "launchSettings": {
+                "coresToLoadForProjectLaunch": [
+                    "C66xx_DSP1"
+                ]
+            }
+        }
+    ]
+}

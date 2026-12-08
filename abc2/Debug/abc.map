@@ -1,0 +1,2178 @@
+******************************************************************************
+               TMS320C6x Linker PC v8.3.15                     
+******************************************************************************
+>> Linked Tue Dec  8 11:17:36 2026
+
+OUTPUT FILE NAME:   <abc.out>
+ENTRY POINT SYMBOL: "_c_int00"  address: 8000cd40
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  L2SRAM                00800000   00048000  00000000  00048000  RW X
+  OCMC_RAM1             40300000   00080000  00000000  00080000  RW X
+  OCMC_RAM2             40400000   00100000  00000000  00100000  RW X
+  OCMC_RAM3             40500000   00100000  00000000  00100000  RW X
+  EXT_RAM               80000000   80000000  00019266  7ffe6d9a  RWIX
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+80000000    80000000    00010540   00010540    r-x
+  80000000    80000000    00010540   00010540    r-x .text
+80010540    80010540    000035c8   00000000    rw-
+  80010540    80010540    000035c8   00000000    rw- .far
+80013b08    80013b08    00002e56   00002e56    r--
+  80013b08    80013b08    00002e56   00002e56    r-- .const
+80016960    80016960    00001d80   00000000    rw-
+  80016960    80016960    00001000   00000000    rw- .stack
+  80017960    80017960    00000c3c   00000000    rw- .fardata
+  800185a0    800185a0    00000120   00000000    rw- .cio
+  800186c0    800186c0    00000004   00000000    rw- .bss
+  800186c4    800186c4    0000001c   00000000    rw- .neardata
+800186e0    800186e0    0000000c   00000000    r--
+  800186e0    800186e0    0000000c   00000000    r-- .rodata
+800186ec    800186ec    00000010   00000010    r--
+  800186ec    800186ec    00000010   00000010    r-- .switch
+80018800    80018800    00000b70   00000b70    r-x
+  80018800    80018800    00000200   00000200    r-x .vecs
+  80018a00    80018a00    00000970   00000970    r-- .cinit
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.stack     0    80016960    00001000     UNINITIALIZED
+                  80016960    00000008     boot.ae66 : boot.oe66 (.stack)
+                  80016968    00000ff8     --HOLE--
+
+.bss       0    800186c0    00000004     UNINITIALIZED
+                  800186c0    00000004     (.common:probka)
+
+.neardata 
+*          0    800186c4    0000001c     UNINITIALIZED
+                  800186c4    00000018     ti.osal.ae66 : Utils_tirtos.oe66 (.neardata)
+                  800186dc    00000004     ti.drv.i2c.ae66 : I2C_drv.oe66 (.neardata)
+
+.rodata    0    800186e0    0000000c     UNINITIALIZED
+                  800186e0    0000000c     abc_pe66.oe66 (.rodata)
+
+.cinit     0    80018a00    00000970     
+                  80018a00    0000090a     (.cinit..fardata.load) [load image, compression = rle]
+                  8001930a    00000012     (.cinit..rodata.load) [load image, compression = rle]
+                  8001931c    0000000c     (.cinit..neardata.load) [load image, compression = rle]
+                  80019328    0000000b     (.cinit..far.load) [load image, compression = rle]
+                  80019333    00000009     (.cinit..bss.load) [load image, compression = rle]
+                  8001933c    00000008     (__TI_handler_table)
+                  80019344    00000004     --HOLE-- [fill = 0]
+                  80019348    00000028     (__TI_cinit_table)
+
+.init_array 
+*          0    80000000    00000000     UNINITIALIZED
+
+.vecs      0    80018800    00000200     
+                  80018800    00000200     abc_pe66.oe66 (.vecs)
+
+xdc.meta   0    80000000    000000d8     COPY SECTION
+                  80000000    000000d8     abc_pe66.oe66 (xdc.meta)
+
+.text      0    80000000    00010540     
+                  80000000    00000b80     ti.drv.i2c.ae66 : I2C_v1.oe66 (.text:I2C_v1_hwiFxn$0)
+                  80000b80    00000b80     abc.obj (.text)
+                  80001700    000008a0     ti.targets.rts6000.ae66 : System.oe66 (.text:xdc_runtime_System_doPrint__I)
+                  80001fa0    000007a0     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_knl_Semaphore_pend__E)
+                  80002740    00000780                  : BIOS.obj (.text:ti_sysbios_family_c64p_Exception_handler__I)
+                  80002ec0    00000700     ti.drv.i2c.ae66 : I2C_v1.oe66 (.text:I2C_primeTransfer_v1$0)
+                  800035c0    00000620     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_heaps_HeapMem_allocUnprotected__E)
+                  80003be0    000005c0                  : BIOS.obj (.text:ti_sysbios_heaps_HeapMem_freeUnprotected__E)
+                  800041a0    00000440     ti.drv.i2c.ae66 : I2C_v1.oe66 (.text:I2C_v1_recoverBus$0)
+                  800045e0    000003e0     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_timers_dmtimer_Timer_checkFreq__I)
+                  800049c0    00000380                  : BIOS.obj (.text:ti_sysbios_timers_dmtimer_Timer_deviceConfig__I)
+                  80004d40    00000340                  : BIOS.obj (.text:ti_sysbios_knl_Semaphore_post__E)
+                  80005080    00000320     ti.drv.i2c.ae66 : I2C_v1.oe66 (.text:I2C_open_v1$0)
+                  800053a0    00000300     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_knl_Task_Module_startup__E)
+                  800056a0    000002e0                  : BIOS.obj (.text:ti_sysbios_heaps_HeapMem_Instance_init__E)
+                  80005980    000002c0                  : BIOS.obj (.text:ti_sysbios_knl_Clock_workFunc__E)
+                  80005c40    000002a0     ti.drv.i2c.ae66 : I2C_v1.oe66 (.text:I2C_v1_control$0)
+                  80005ee0    00000280     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_timers_dmtimer_Timer_setPeriodMicroSecs__E)
+                  80006160    00000260     ti.drv.i2c.ae66 : I2C_v1.oe66 (.text:I2C_transfer_v1$0)
+                  800063c0    00000260     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_dispatchCore__I)
+                  80006620    00000260     ti.targets.rts6000.ae66 : Startup.oe66 (.text:xdc_runtime_Startup_startMods__I)
+                  80006880    00000260     abc_pe66.oe66 (.text:xdc_runtime_System_printfExtend__I)
+                  80006ae0    00000240     ti.osal.ae66 : HwiP_tirtos.oe66 (.text:HwiP_create)
+                  80006d20    00000240     rts6600_elf.lib : imath64.c.obj (.text:__c6xabi_divull)
+                  80006f60    00000240     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c64p_EventCombiner_dispatch__E)
+                  800071a0    00000240                  : BIOS.obj (.text:ti_sysbios_family_c64p_Exception_internalHandler__I)
+                  800073e0    00000240                  : BIOS.obj (.text:ti_sysbios_knl_Swi_run__I)
+                  80007620    00000240     ti.targets.rts6000.ae66 : Core-mem.oe66 (.text:xdc_runtime_Core_createObject__I)
+                  80007860    00000220     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_reconfig__E)
+                  80007a80    00000220                  : BIOS.obj (.text:ti_sysbios_timers_dmtimer_Timer_startup__E)
+                  80007ca0    00000220     ti.targets.rts6000.ae66 : Error.oe66 (.text:xdc_runtime_Error_policyDefault__E)
+                  80007ec0    00000200     ti.osal.ae66 : SemaphoreP_tirtos.oe66 (.text:SemaphoreP_create)
+                  800080c0    00000200     sysbios.ae66 : c64p_Hwi_disp_always.obj (.text:_ti_sysbios_family_c64p_Hwi_dispatchAlways)
+                  800082c0    000001e0                  : BIOS.obj (.text:ti_sysbios_family_c64p_EventCombiner_dispatchPlug__E)
+                  800084a0    000001e0                  : BIOS.obj (.text:ti_sysbios_gates_GateMutex_enter__E)
+                  80008680    000001e0                  : BIOS.obj (.text:ti_sysbios_knl_Task_exit__E)
+                  80008860    000001e0     ti.targets.rts6000.ae66 : Text.oe66 (.text:xdc_runtime_Text_putSite__E)
+                  80008a40    000001c0     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_knl_Task_schedule__I)
+                  80008c00    000001a0                  : BIOS.obj (.text:ti_sysbios_family_c66_Cache_block__I)
+                  80008da0    000001a0                  : BIOS.obj (.text:ti_sysbios_family_c66_Cache_getL2InitSize__I)
+                  80008f40    000001a0                  : BIOS.obj (.text:ti_sysbios_knl_Task_checkStacks__E)
+                  800090e0    000001a0     ti.targets.rts6000.ae66 : Core-smem.oe66 (.text:xdc_runtime_Core_constructObject__I)
+                  80009280    00000180     ti.osal.ae66 : RegisterIntr_tirtos.oe66 (.text:Osal_RegisterInterrupt)
+                  80009400    00000180     boot.ae66 : autoinit.oe66 (.text:__TI_auto_init:_auto_init_elf)
+                  80009580    00000180     sysbios.ae66 : c64p_Exception_asm.obj (.text)
+                  80009700    00000180                  : BIOS.obj (.text:ti_sysbios_family_c64p_EventCombiner_disableEvent__E)
+                  80009880    00000180                  : BIOS.obj (.text:ti_sysbios_family_c64p_EventCombiner_enableEvent__E)
+                  80009a00    00000180                  : BIOS.obj (.text:ti_sysbios_knl_Task_startCore__E)
+                  80009b80    00000180                  : BIOS.obj (.text:ti_sysbios_timers_dmtimer_Timer_start__E)
+                  80009d00    00000160                  : BIOS.obj (.text:ti_sysbios_knl_Swi_post__E)
+                  80009e60    00000160                  : BIOS.obj (.text:ti_sysbios_timers_dmtimer_Timer_Module_startup__E)
+                  80009fc0    00000160     ti.targets.rts6000.ae66 : Text.oe66 (.text:xdc_runtime_Text_putMod__E)
+                  8000a120    00000140     ti.osal.ae66 : EventCombinerP_tirtos.oe66 (.text:EventCombinerP_SingleRegisterInt)
+                  8000a260    00000140     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_Module_startup__E)
+                  8000a3a0    00000140                  : BIOS.obj (.text:ti_sysbios_family_c66_Cache_getL1DInitSize__I)
+                  8000a4e0    00000140                  : BIOS.obj (.text:ti_sysbios_family_c66_Cache_getL1PInitSize__I)
+                  8000a620    00000140                  : BIOS.obj (.text:ti_sysbios_knl_Semaphore_Instance_init__E)
+                  8000a760    00000140                  : BIOS.obj (.text:ti_sysbios_knl_Task_blockI__E)
+                  8000a8a0    00000140     ti.targets.rts6000.ae66 : Core-mem.oe66 (.text:xdc_runtime_Core_deleteObject__I)
+                  8000a9e0    00000140                             : Text.oe66 (.text:xdc_runtime_Text_putLab__E)
+                  8000ab20    00000120     ti.drv.i2c.ae66 : I2C_v1.oe66 (.text:I2C_v1_waitForBb$0)
+                  8000ac40    00000120                     : I2C_v1.oe66 (.text:I2C_v1_waitForPin$0)
+                  8000ad60    00000120     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_Instance_init__E)
+                  8000ae80    00000120                  : BIOS.obj (.text:ti_sysbios_family_c66_Cache_startup__I)
+                  8000afa0    00000120                  : BIOS.obj (.text:ti_sysbios_knl_Clock_start__E)
+                  8000b0c0    00000120                  : BIOS.obj (.text:ti_sysbios_knl_Swi_restoreHwi__E)
+                  8000b1e0    00000120                  : BIOS.obj (.text:ti_sysbios_timers_dmtimer_Timer_initDevice__I)
+                  8000b300    00000100     ti.drv.i2c.ae66 : I2C_v1.oe66 (.text:I2C_close_v1$0)
+                  8000b400    00000100     rts6600_elf.lib : copy_decompress_rle.c.obj (.text:__TI_decompress_rle_core)
+                  8000b500    00000100                     : cpy_tbl.c.obj (.text:copy_in)
+                  8000b600    00000100     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_Instance_finalize__E)
+                  8000b700    00000100                  : BIOS.obj (.text:ti_sysbios_knl_Task_unblockI__E)
+                  8000b800    00000100     ti.targets.rts6000.ae66 : Error.oe66 (.text:xdc_runtime_Error_print__E)
+                  8000b900    00000100                             : Memory.oe66 (.text:xdc_runtime_Memory_alloc__E)
+                  8000ba00    00000100                             : Startup.oe66 (.text:xdc_runtime_Startup_exec__E)
+                  8000bb00    000000e0     rts6600_elf.lib : hostwrite.c.obj (.text:HOSTwrite)
+                  8000bbe0    000000e0                     : exit.c.obj (.text:exit)
+                  8000bcc0    000000e0                     : memset.c.obj (.text:memset)
+                  8000bda0    000000e0     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_heaps_HeapMem_alloc__E)
+                  8000be80    000000e0                  : BIOS.obj (.text:ti_sysbios_knl_Swi_runLoop__I)
+                  8000bf60    000000e0                  : BIOS.obj (.text:ti_sysbios_knl_Swi_startup__E)
+                  8000c040    000000e0     ti.targets.rts6000.ae66 : Text.oe66 (.text:xdc_runtime_Text_visitRope2__I)
+                  8000c120    000000c0     ti.csl.ae66 : i2c.oe66 (.text:I2CControllerInitExpClk)
+                  8000c1e0    000000c0     rts6600_elf.lib : divu.asm.obj (.text:__divu)
+                  8000c2a0    000000c0     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_heaps_HeapMem_getStats__E)
+                  8000c360    000000c0                  : BIOS.obj (.text:ti_sysbios_knl_Clock_logTick__E)
+                  8000c420    000000c0                  : BIOS.obj (.text:ti_sysbios_knl_Swi_schedule__I)
+                  8000c4e0    000000c0                  : BIOS.obj (.text:ti_sysbios_knl_Task_allBlockedFunction__I)
+                  8000c5a0    000000c0                  : BIOS.obj (.text:ti_sysbios_timers_dmtimer_Timer_stop__E)
+                  8000c660    000000c0     rts6600_elf.lib : tls.c.obj (.text:tls:init:__TI_tls_init)
+                  8000c720    000000c0     ti.targets.rts6000.ae66 : Assert.oe66 (.text:xdc_runtime_Assert_raise__I)
+                  8000c7e0    000000c0                             : Error.oe66 (.text:xdc_runtime_Error_setX__E)
+                  8000c8a0    000000c0                             : SysMin.oe66 (.text:xdc_runtime_SysMin_abort__E)
+                  8000c960    000000c0                             : SysMin.oe66 (.text:xdc_runtime_SysMin_flush__E)
+                  8000ca20    000000a0     ti.osal.ae66 : HwiP_tirtos.oe66 (.text:HwiP_delete)
+                  8000cac0    000000a0     ti.drv.i2c.ae66 : I2C_drv.oe66 (.text:I2C_init)
+                  8000cb60    000000a0     ti.osal.ae66 : RegisterIntr_tirtos.oe66 (.text:Osal_DeleteInterrupt)
+                  8000cc00    000000a0                  : SemaphoreP_tirtos.oe66 (.text:SemaphoreP_delete)
+                  8000cca0    000000a0     rts6600_elf.lib : remu.asm.obj (.text:__remu)
+                  8000cd40    000000a0     boot.ae66 : boot.oe66 (.text:_c_int00)
+                  8000cde0    000000a0     sysbios.ae66 : c64p_Hwi_asm.obj (.text:_ti_sysbios_family_c64p_Hwi_plug__E)
+                  8000ce80    000000a0     rts6600_elf.lib : memcpy64.asm.obj (.text:memcpy)
+                  8000cf20    000000a0     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c64p_Exception_Module_startup__E)
+                  8000cfc0    000000a0     abc_pe66.oe66 (.text:ti_sysbios_family_c64p_Hwi_construct)
+                  8000d060    000000a0     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_dispatchC__I)
+                  8000d100    000000a0                  : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_eventMap__E)
+                  8000d1a0    000000a0                  : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_getStackInfo__E)
+                  8000d240    000000a0     ti.targets.rts6000.ae66 : Core-params.oe66 (.text:xdc_runtime_Core_assignParams__I)
+                  8000d2e0    000000a0                             : SysMin.oe66 (.text:xdc_runtime_SysMin_putch__E)
+                  8000d380    000000a0                             : System.oe66 (.text:xdc_runtime_System_formatNum__I)
+                  8000d420    000000a0                             : System.oe66 (.text:xdc_runtime_System_putchar__I)
+                  8000d4c0    000000a0                             : Text.oe66 (.text:xdc_runtime_Text_printVisFxn__I)
+                  8000d560    000000a0                             : Text.oe66 (.text:xdc_runtime_Text_xprintf__I)
+                  8000d600    00000080     ti.osal.ae66 : EventCombinerP_tirtos.oe66 (.text:EventCombinerP_GroupRegisterInt)
+                  8000d680    00000080                  : EventCombinerP_tirtos.oe66 (.text:EventCombinerP_getHwi)
+                  8000d700    00000080     rts6600_elf.lib : trgmsg.c.obj (.text:__TI_readmsg)
+                  8000d780    00000080                     : llshift.c.obj (.text:__c6xabi_llshl)
+                  8000d800    00000080     sysbios.ae66 : c62_TaskSupport_asm.obj (.text:_ti_sysbios_family_c62_TaskSupport_swap__E)
+                  8000d880    00000080     abc_pe66.oe66 (.text:ti_sysbios_BIOS_atExitFunc__I)
+                  8000d900    00000080     abc_pe66.oe66 (.text:ti_sysbios_BIOS_registerRTSLock__I)
+                  8000d980    00000080     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c66_Cache_invL1pAll__E)
+                  8000da00    00000080     abc_pe66.oe66 (.text:ti_sysbios_gates_GateHwi_Object__create__S)
+                  8000da80    00000080     abc_pe66.oe66 (.text:ti_sysbios_gates_GateMutex_Object__create__S)
+                  8000db00    00000080     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_hal_Hwi_checkStack)
+                  8000db80    00000080                  : BIOS.obj (.text:ti_sysbios_hal_Hwi_initStack)
+                  8000dc00    00000080     abc_pe66.oe66 (.text:ti_sysbios_heaps_HeapMem_Object__create__S)
+                  8000dc80    00000080     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_heaps_HeapMem_init__I)
+                  8000dd00    00000080     abc_pe66.oe66 (.text:ti_sysbios_knl_Clock_doTick__I)
+                  8000dd80    00000080     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_knl_Idle_run__E)
+                  8000de00    00000080                  : BIOS.obj (.text:ti_sysbios_knl_Semaphore_pendTimeout__I)
+                  8000de80    00000080                  : BIOS.obj (.text:ti_sysbios_knl_Task_restore__E)
+                  8000df00    00000080     ti.targets.rts6000.ae66 : Core-label.oe66 (.text:xdc_runtime_Core_assignLabel__I)
+                  8000df80    00000080     abc_pe66.oe66 (.text:xdc_runtime_SysMin_output__I)
+                  8000e000    00000080     ti.targets.rts6000.ae66 : System.oe66 (.text:xdc_runtime_System_atexit__E)
+                  8000e080    00000080                             : System.oe66 (.text:xdc_runtime_System_avprintf__E)
+                  8000e100    00000080                             : System.oe66 (.text:xdc_runtime_System_processAtExit__E)
+                  8000e180    00000080                             : System.oe66 (.text:xdc_runtime_System_vprintf__E)
+                  8000e200    00000060     ti.csl.ae66 : i2c.oe66 (.text:I2CBufferStatus)
+                  8000e260    00000060     ti.drv.i2c.ae66 : I2C_drv.oe66 (.text:I2C_transfer)
+                  8000e2c0    00000060                     : I2C_v1.oe66 (.text:I2C_v1_udelay$0)
+                  8000e320    00000060     ti.osal.ae66 : Utils_tirtos.oe66 (.text:Osal_getHwAttrs)
+                  8000e380    00000060                  : SemaphoreP_tirtos.oe66 (.text:SemaphoreP_Params_init)
+                  8000e3e0    00000060                  : SemaphoreP_tirtos.oe66 (.text:SemaphoreP_pend)
+                  8000e440    00000060     rts6600_elf.lib : trgmsg.c.obj (.text:__TI_writemsg)
+                  8000e4a0    00000060                     : llshift.c.obj (.text:__c6xabi_llshru)
+                  8000e500    00000060                     : imath64.c.obj (.text:_subcull)
+                  8000e560    00000060     sysbios.ae66 : c64p_Hwi_asm_switch.obj (.text:_ti_sysbios_family_c64p_Hwi_switchAndDispatch__I)
+                  8000e5c0    00000060                  : c64p_Hwi_asm_switch.obj (.text:_ti_sysbios_family_xxx_Hwi_switchAndRunFunc)
+                  8000e620    00000060     abc_pe66.oe66 (.text:ti_sysbios_BIOS_errorRaiseHook__I)
+                  8000e680    00000060     abc_pe66.oe66 (.text:ti_sysbios_BIOS_removeRTSLock__I)
+                  8000e6e0    00000060     abc_pe66.oe66 (.text:ti_sysbios_BIOS_startFunc__I)
+                  8000e740    00000060     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c62_TaskSupport_start__E)
+                  8000e7a0    00000060                  : BIOS.obj (.text:ti_sysbios_family_c64p_EventCombiner_unused__E)
+                  8000e800    00000060                  : BIOS.obj (.text:ti_sysbios_family_c66_Cache_Module_startup__E)
+                  8000e860    00000060     abc_pe66.oe66 (.text:ti_sysbios_gates_GateMutex_Object__delete__S)
+                  8000e8c0    00000060     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_heaps_HeapMem_free__E)
+                  8000e920    00000060                  : BIOS.obj (.text:ti_sysbios_knl_Clock_Module_startup__E)
+                  8000e980    00000060     abc_pe66.oe66 (.text:ti_sysbios_knl_Queue_construct)
+                  8000e9e0    00000060     abc_pe66.oe66 (.text:ti_sysbios_knl_Semaphore_construct)
+                  8000ea40    00000060     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_knl_Swi_Module_startup__E)
+                  8000eaa0    00000060                  : BIOS.obj (.text:ti_sysbios_knl_Task_enter__I)
+                  8000eb00    00000060     ti.targets.rts6000.ae66 : Memory.oe66 (.text:xdc_runtime_Memory_valloc__E)
+                  8000eb60    00000060                             : Text.oe66 (.text:xdc_runtime_Text_cordText__E)
+                  8000ebc0    00000040     ti.csl.ae66 : i2c.oe66 (.text:I2CControllerDisable)
+                  8000ec00    00000040                 : i2c.oe66 (.text:I2CFIFOClear)
+                  8000ec40    00000040                 : i2c.oe66 (.text:I2COwnAddressSet)
+                  8000ec80    00000040     ti.drv.i2c.ae66 : I2C_drv.oe66 (.text:I2C_open)
+                  8000ecc0    00000040                     : I2C_drv.oe66 (.text:I2C_transactionInit)
+                  8000ed00    00000040     ti.osal.ae66 : Utils_tirtos.oe66 (.text:Osal_DebugP_assert)
+                  8000ed40    00000040                  : RegisterIntr_tirtos.oe66 (.text:Osal_DisableInterrupt)
+                  8000ed80    00000040                  : RegisterIntr_tirtos.oe66 (.text:Osal_EnableInterrupt)
+                  8000edc0    00000040                  : RegisterIntr_tirtos.oe66 (.text:Osal_RegisterInterrupt_initParams)
+                  8000ee00    00000040                  : SemaphoreP_tirtos.oe66 (.text:SemaphoreP_post)
+                  8000ee40    00000040     rts6600_elf.lib : strasg.asm.obj (.text:__strasgi_64plus)
+                  8000ee80    00000040                     : args_main.c.obj (.text:_args_main)
+                  8000eec0    00000040     sysbios.ae66 : c62_TaskSupport_asm.obj (.text:_ti_sysbios_family_c62_TaskSupport_buildTaskStack)
+                  8000ef00    00000040     abc_pe66.oe66 (.text:ti_sysbios_BIOS_exitFunc__I)
+                  8000ef40    00000040     abc_pe66.oe66 (.text:ti_sysbios_BIOS_rtsLock__I)
+                  8000ef80    00000040     abc_pe66.oe66 (.text:ti_sysbios_BIOS_rtsUnlock__I)
+                  8000efc0    00000040     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c64p_EventCombiner_Module_startup__E)
+                  8000f000    00000040     abc_pe66.oe66 (.text:ti_sysbios_family_c64p_Hwi_destruct)
+                  8000f040    00000040     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_disableInterrupt__E)
+                  8000f080    00000040                  : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_enableInterrupt__E)
+                  8000f0c0    00000040                  : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_getEventId__E)
+                  8000f100    00000040     abc_pe66.oe66 (.text:ti_sysbios_gates_GateHwi_Handle__label__S)
+                  8000f140    00000040     abc_pe66.oe66 (.text:ti_sysbios_gates_GateHwi_Object__delete__S)
+                  8000f180    00000040     abc_pe66.oe66 (.text:ti_sysbios_gates_GateMutex_Handle__label__S)
+                  8000f1c0    00000040     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_gates_GateMutex_Instance_init__E)
+                  8000f200    00000040                  : BIOS.obj (.text:ti_sysbios_gates_GateMutex_leave__E)
+                  8000f240    00000040     abc_pe66.oe66 (.text:ti_sysbios_heaps_HeapMem_Handle__label__S)
+                  8000f280    00000040     abc_pe66.oe66 (.text:ti_sysbios_heaps_HeapMem_Object__delete__S)
+                  8000f2c0    00000040     abc_pe66.oe66 (.text:ti_sysbios_heaps_HeapMem_Object__get__S)
+                  8000f300    00000040     abc_pe66.oe66 (.text:ti_sysbios_knl_Semaphore_destruct)
+                  8000f340    00000040     abc_pe66.oe66 (.text:ti_sysbios_knl_Swi_Object__get__S)
+                  8000f380    00000040     abc_pe66.oe66 (.text:ti_sysbios_knl_Task_Object__get__S)
+                  8000f3c0    00000040     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_timers_dmtimer_Timer_stub__E)
+                  8000f400    00000040     ti.targets.rts6000.ae66 : Error.oe66 (.text:xdc_runtime_Error_check__E)
+                  8000f440    00000040                             : Error.oe66 (.text:xdc_runtime_Error_init__E)
+                  8000f480    00000040                             : Registry.oe66 (.text:xdc_runtime_Registry_findById__E)
+                  8000f4c0    00000040                             : SysMin.oe66 (.text:xdc_runtime_SysMin_Module_startup__E)
+                  8000f500    00000040                             : SysMin.oe66 (.text:xdc_runtime_SysMin_exit__E)
+                  8000f540    00000040                             : System.oe66 (.text:xdc_runtime_System_abort__E)
+                  8000f580    00000040     abc_pe66.oe66 (.text:xdc_runtime_System_aprintf__E)
+                  8000f5c0    00000040     ti.targets.rts6000.ae66 : System.oe66 (.text:xdc_runtime_System_exit__E)
+                  8000f600    00000040     abc_pe66.oe66 (.text:xdc_runtime_System_printf__E)
+                  8000f640    00000020     ti.osal.ae66 : EventCombinerP_tirtos.oe66 (.text:EventCombinerP_disableEvent)
+                  8000f660    00000020                  : EventCombinerP_tirtos.oe66 (.text:EventCombinerP_dispatchPlug)
+                  8000f680    00000020                  : EventCombinerP_tirtos.oe66 (.text:EventCombinerP_enableEvent)
+                  8000f6a0    00000020                  : HwiP_tirtos.oe66 (.text:HwiP_Params_init)
+                  8000f6c0    00000020                  : HwiP_tirtos.oe66 (.text:HwiP_disable)
+                  8000f6e0    00000020                  : HwiP_tirtos.oe66 (.text:HwiP_disableInterrupt)
+                  8000f700    00000020                  : HwiP_tirtos.oe66 (.text:HwiP_enableInterrupt)
+                  8000f720    00000020                  : HwiP_tirtos.oe66 (.text:HwiP_restore)
+                  8000f740    00000020     ti.csl.ae66 : i2c.oe66 (.text:I2CAutoIdleDisable)
+                  8000f760    00000020                 : i2c.oe66 (.text:I2CConfig)
+                  8000f780    00000020                 : i2c.oe66 (.text:I2CControllerBusBusy)
+                  8000f7a0    00000020                 : i2c.oe66 (.text:I2CControllerControl)
+                  8000f7c0    00000020                 : i2c.oe66 (.text:I2CControllerDataGet)
+                  8000f7e0    00000020                 : i2c.oe66 (.text:I2CControllerDataPut)
+                  8000f800    00000020                 : i2c.oe66 (.text:I2CControllerEnable)
+                  8000f820    00000020                 : i2c.oe66 (.text:I2CControllerEnableFreeRun)
+                  8000f840    00000020                 : i2c.oe66 (.text:I2CControllerGetSysTest)
+                  8000f860    00000020                 : i2c.oe66 (.text:I2CControllerIntClearEx)
+                  8000f880    00000020                 : i2c.oe66 (.text:I2CControllerIntDisableEx)
+                  8000f8a0    00000020                 : i2c.oe66 (.text:I2CControllerIntEnableEx)
+                  8000f8c0    00000020                 : i2c.oe66 (.text:I2CControllerIntRawStatus)
+                  8000f8e0    00000020                 : i2c.oe66 (.text:I2CControllerIntRawStatusEx)
+                  8000f900    00000020                 : i2c.oe66 (.text:I2CControllerIntStatus)
+                  8000f920    00000020                 : i2c.oe66 (.text:I2CControllerSetSysTest)
+                  8000f940    00000020                 : i2c.oe66 (.text:I2CControllerStart)
+                  8000f960    00000020                 : i2c.oe66 (.text:I2CControllerStop)
+                  8000f980    00000020                 : i2c.oe66 (.text:I2CControllerTargetAddrSet)
+                  8000f9a0    00000020                 : i2c.oe66 (.text:I2CDataCountGet)
+                  8000f9c0    00000020                 : i2c.oe66 (.text:I2CGetEnabledIntStatus)
+                  8000f9e0    00000020                 : i2c.oe66 (.text:I2CSetDataCount)
+                  8000fa00    00000020                 : i2c.oe66 (.text:I2CSoftReset)
+                  8000fa20    00000020                 : i2c.oe66 (.text:I2CSyscInit)
+                  8000fa40    00000020                 : i2c.oe66 (.text:I2CSystemStatusGet)
+                  8000fa60    00000020                 : i2c.oe66 (.text:I2CTargetDataGet)
+                  8000fa80    00000020                 : i2c.oe66 (.text:I2CTargetIntClearEx)
+                  8000faa0    00000020                 : i2c.oe66 (.text:I2CTargetIntDisableEx)
+                  8000fac0    00000020                 : i2c.oe66 (.text:I2CTargetIntEnableEx)
+                  8000fae0    00000020                 : i2c.oe66 (.text:I2CTargetIntRawStatus)
+                  8000fb00    00000020     ti.drv.i2c.ae66 : I2C_drv.oe66 (.text:I2C_Params_init)
+                  8000fb20    00000020                     : I2C_drv.oe66 (.text:I2C_close)
+                  8000fb40    00000020                     : I2C_v1.oe66 (.text:I2C_init_v1$0)
+                  8000fb60    00000020                     : I2C_v1.oe66 (.text:I2C_transfer_Callback_v1$0)
+                  8000fb80    00000020     rts6600_elf.lib : _lock.c.obj (.text:_nop)
+                  8000fba0    00000020                     : _lock.c.obj (.text:_register_lock)
+                  8000fbc0    00000020                     : _data_synch.c.obj (.text:_register_synch_api)
+                  8000fbe0    00000020                     : _lock.c.obj (.text:_register_unlock)
+                  8000fc00    00000020                     : startup.c.obj (.text:_system_post_cinit)
+                  8000fc20    00000020     sysbios.ae66 : c62_TaskSupport_asm.obj (.text:_ti_sysbios_family_c62_TaskSupport_glue)
+                  8000fc40    00000020     rts6600_elf.lib : exit.c.obj (.text:abort)
+                  8000fc60    00000020                     : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  8000fc80    00000020                     : copy_decompress_rle.c.obj (.text:decompress:rle24:__TI_decompress_rle24)
+                  8000fca0    00000020     abc_pe66.oe66 (.text:ti_sysbios_BIOS_RtsGateProxy_enter__E)
+                  8000fcc0    00000020     abc_pe66.oe66 (.text:ti_sysbios_BIOS_RtsGateProxy_leave__E)
+                  8000fce0    00000020     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_BIOS_getCpuFreq__E)
+                  8000fd00    00000020                  : BIOS.obj (.text:ti_sysbios_BIOS_linkedWithIncorrectBootLibrary__E)
+                  8000fd20    00000020     abc_pe66.oe66 (.text:ti_sysbios_BIOS_nullFunc__I)
+                  8000fd40    00000020     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_BIOS_setThreadType__E)
+                  8000fd60    00000020                  : BIOS.obj (.text:ti_sysbios_BIOS_start__E)
+                  8000fd80    00000020     abc_pe66.oe66 (.text:ti_sysbios_family_c62_TaskSupport_Module__startupDone__S)
+                  8000fda0    00000020     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c62_TaskSupport_checkStack__E)
+                  8000fdc0    00000020     abc_pe66.oe66 (.text:ti_sysbios_family_c64p_Hwi_Module__startupDone__F)
+                  8000fde0    00000020     abc_pe66.oe66 (.text:ti_sysbios_family_c64p_Hwi_Params__init__S)
+                  8000fe00    00000020     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_clearInterrupt__E)
+                  8000fe20    00000020                  : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_getFunc__E)
+                  8000fe40    00000020                  : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_getHandle__E)
+                  8000fe60    00000020                  : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_startup__E)
+                  8000fe80    00000020                  : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_switchFromBootStack__E)
+                  8000fea0    00000020                  : BIOS.obj (.text:ti_sysbios_family_c64p_Hwi_unPluggedInterrupt__I)
+                  8000fec0    00000020     abc_pe66.oe66 (.text:ti_sysbios_family_c64p_TimestampProvider_Module__startupDone__F)
+                  8000fee0    00000020     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_c64p_TimestampProvider_Module_startup__E)
+                  8000ff00    00000020                  : BIOS.obj (.text:ti_sysbios_family_c64p_TimestampProvider_get32__E)
+                  8000ff20    00000020                  : BIOS.obj (.text:ti_sysbios_family_c66_Cache_RTSSynchInv__I)
+                  8000ff40    00000020                  : BIOS.obj (.text:ti_sysbios_family_c66_Cache_RTSSynchWbInv__I)
+                  8000ff60    00000020                  : BIOS.obj (.text:ti_sysbios_family_c66_Cache_RTSSynchWb__I)
+                  8000ff80    00000020                  : BIOS.obj (.text:ti_sysbios_family_c66_Cache_wait__E)
+                  8000ffa0    00000020                  : BIOS.obj (.text:ti_sysbios_family_c66_Cache_wbInv__E)
+                  8000ffc0    00000020     abc_pe66.oe66 (.text:ti_sysbios_family_shared_vayu_TimerSupport_Module__startupDone__F)
+                  8000ffe0    00000020     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_family_shared_vayu_TimerSupport_Module_startup__E)
+                  80010000    00000020                  : BIOS.obj (.text:ti_sysbios_family_shared_vayu_TimerSupport_enable__E)
+                  80010020    00000020                  : BIOS.obj (.text:ti_sysbios_gates_GateHwi_Instance_init__E)
+                  80010040    00000020                  : BIOS.obj (.text:ti_sysbios_gates_GateHwi_enter__E)
+                  80010060    00000020                  : BIOS.obj (.text:ti_sysbios_gates_GateHwi_leave__E)
+                  80010080    00000020                  : BIOS.obj (.text:ti_sysbios_gates_GateHwi_query__E)
+                  800100a0    00000020                  : BIOS.obj (.text:ti_sysbios_gates_GateMutex_Instance_finalize__E)
+                  800100c0    00000020                  : BIOS.obj (.text:ti_sysbios_gates_GateMutex_query__E)
+                  800100e0    00000020                  : BIOS.obj (.text:ti_sysbios_hal_Hwi_Module_startup__E)
+                  80010100    00000020     abc_pe66.oe66 (.text:ti_sysbios_heaps_HeapMem_Module_GateProxy_enter__E)
+                  80010120    00000020     abc_pe66.oe66 (.text:ti_sysbios_heaps_HeapMem_Module_GateProxy_leave__E)
+                  80010140    00000020     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_heaps_HeapMem_isBlocking__E)
+                  80010160    00000020     abc_pe66.oe66 (.text:ti_sysbios_knl_Clock_TimerProxy_getMaxTicks__E)
+                  80010180    00000020     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_knl_Idle_loop__E)
+                  800101a0    00000020                  : BIOS.obj (.text:ti_sysbios_knl_Queue_Instance_init__E)
+                  800101c0    00000020     abc_pe66.oe66 (.text:ti_sysbios_knl_Queue_Object__get__S)
+                  800101e0    00000020     abc_pe66.oe66 (.text:ti_sysbios_knl_Queue_destruct)
+                  80010200    00000020     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_knl_Queue_empty__E)
+                  80010220    00000020                  : BIOS.obj (.text:ti_sysbios_knl_Semaphore_Instance_finalize__E)
+                  80010240    00000020     abc_pe66.oe66 (.text:ti_sysbios_knl_Semaphore_Params__init__S)
+                  80010260    00000020     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_knl_Swi_disable__E)
+                  80010280    00000020                  : BIOS.obj (.text:ti_sysbios_knl_Task_disable__E)
+                  800102a0    00000020                  : BIOS.obj (.text:ti_sysbios_knl_Task_startup__E)
+                  800102c0    00000020     abc_pe66.oe66 (.text:ti_sysbios_timers_dmtimer_Timer_Module__startupDone__F)
+                  800102e0    00000020     sysbios.ae66 : BIOS.obj (.text:ti_sysbios_timers_dmtimer_Timer_getMaxTicks__E)
+                  80010300    00000020     ti.targets.rts6000.ae66 : Error.oe66 (.text:xdc_runtime_Error_getSite__E)
+                  80010320    00000020                             : Error.oe66 (.text:xdc_runtime_Error_raiseX__E)
+                  80010340    00000020                             : Gate.oe66 (.text:xdc_runtime_Gate_enterSystem__E)
+                  80010360    00000020                             : Gate.oe66 (.text:xdc_runtime_Gate_leaveSystem__E)
+                  80010380    00000020     abc_pe66.oe66 (.text:xdc_runtime_IHeap_alloc)
+                  800103a0    00000020     abc_pe66.oe66 (.text:xdc_runtime_IHeap_free)
+                  800103c0    00000020     ti.targets.rts6000.ae66 : Memory.oe66 (.text:xdc_runtime_Memory_calloc__E)
+                  800103e0    00000020                             : Memory.oe66 (.text:xdc_runtime_Memory_free__E)
+                  80010400    00000020                             : Memory.oe66 (.text:xdc_runtime_Memory_getMaxDefaultTypeAlign__E)
+                  80010420    00000020     abc_pe66.oe66 (.text:xdc_runtime_Startup_exec__I)
+                  80010440    00000020     ti.targets.rts6000.ae66 : Startup.oe66 (.text:xdc_runtime_Startup_rtsDone__E)
+                  80010460    00000020                             : SysMin.oe66 (.text:xdc_runtime_SysMin_ready__E)
+                  80010480    00000020     abc_pe66.oe66 (.text:xdc_runtime_System_Module_GateProxy_enter__E)
+                  800104a0    00000020     abc_pe66.oe66 (.text:xdc_runtime_System_Module_GateProxy_leave__E)
+                  800104c0    00000020     ti.targets.rts6000.ae66 : System.oe66 (.text:xdc_runtime_System_Module_startup__E)
+                  800104e0    00000020                             : System.oe66 (.text:xdc_runtime_System_vsnprintf__E)
+                  80010500    00000020                             : Text.oe66 (.text:xdc_runtime_Text_ropeText__E)
+                  80010520    00000020     abc_pe66.oe66 (.text:xdc_runtime_Text_visitRope__I)
+
+.far       0    80010540    000035c8     UNINITIALIZED
+                  80010540    00001000     (.common:ti_sysbios_heaps_HeapMem_Instance_State_0_buf__A)
+                  80011540    00001000     abc_pe66.oe66 (.far:taskStackSection)
+                  80012540    00000b40     ti.osal.ae66 : SemaphoreP_tirtos.oe66 (.far:gOsalSemPTiRtosPool$0)
+                  80013080    00000500                  : HwiP_tirtos.oe66 (.far:gOsalHwiPTiRtosPool$0)
+                  80013580    00000400     (.common:xdc_runtime_SysMin_Module_State_0_outbuf__A)
+                  80013980    0000017c     (.common:I2cObjects)
+                  80013afc    00000004     --HOLE--
+                  80013b00    00000008     (.common:parmbuf)
+
+.const     0    80013b08    00002e56     
+                  80013b08    00001d95     abc_pe66.oe66 (.const:xdc_runtime_Text_charTab__A)
+                  8001589d    00000001     --HOLE-- [fill = 0]
+                  8001589e    00000002     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_EventCombiner_Module__id__C)
+                  800158a0    00000518     sysbios.ae66 : BIOS.obj (.const:.string)
+                  80015db8    00000400     abc_pe66.oe66 (.const:ti_sysbios_family_c66_Cache_marvalues__C)
+                  800161b8    000000d8     abc_pe66.oe66 (.const:xdc_runtime_Text_nodeTab__A)
+                  80016290    00000074     abc_pe66.oe66 (.const:.string)
+                  80016304    00000058     ti.targets.rts6000.ae66 : Error.oe66 (.const:.string)
+                  8001635c    00000040                             : Text.oe66 (.const:.string)
+                  8001639c    00000004                             : Assert.oe66 (.const:.string)
+                  800163a0    00000034     abc.obj (.const:.string:$P$T0$1)
+                  800163d4    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_EventCombiner_A_invalidEventId__C)
+                  800163d8    00000034     abc_pe66.oe66 (.const:xdc_runtime_Startup_sfxnTab__A)
+                  8001640c    00000030     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_Object__PARAMS__C)
+                  8001643c    0000002c     ti.targets.rts6000.ae66 : Startup.oe66 (.const:.string)
+                  80016468    00000028     ti.drv.i2c.ae66 : I2C_drv.oe66 (.const:I2C_defaultTransaction)
+                  80016490    00000028     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_Module__FXNS__C)
+                  800164b8    00000024     abc_pe66.oe66 (.const:ti_sysbios_gates_GateHwi_Module__FXNS__C)
+                  800164dc    00000024     abc_pe66.oe66 (.const:ti_sysbios_gates_GateMutex_Module__FXNS__C)
+                  80016500    00000024     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_Object__PARAMS__C)
+                  80016524    00000024     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_Object__PARAMS__C)
+                  80016548    00000020     ti.osal.ae66 : SemaphoreP_tirtos.oe66 (.const:.string)
+                  80016568    00000020     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_Object__DESC__C)
+                  80016588    00000020     abc_pe66.oe66 (.const:ti_sysbios_gates_GateHwi_Object__DESC__C)
+                  800165a8    00000020     abc_pe66.oe66 (.const:ti_sysbios_gates_GateMutex_Object__DESC__C)
+                  800165c8    00000020     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_Object__DESC__C)
+                  800165e8    00000020     abc_pe66.oe66 (.const:ti_sysbios_knl_Queue_Object__DESC__C)
+                  80016608    00000020     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_Object__DESC__C)
+                  80016628    0000001c     ti.osal.ae66 : HwiP_tirtos.oe66 (.const:.string)
+                  80016644    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_EventCombiner_E_unpluggedEvent__C)
+                  80016648    0000001a     abc_pe66.oe66 (.const:xdc_runtime_Startup_sfxnRts__A)
+                  80016662    00000002     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Exception_Module__id__C)
+                  80016664    00000018     ti.targets.rts6000.ae66 : System.oe66 (.const:.string)
+                  8001667c    00000018     abc_pe66.oe66 (.const:ti_sysbios_gates_GateHwi_Object__PARAMS__C)
+                  80016694    00000018     abc_pe66.oe66 (.const:ti_sysbios_gates_GateMutex_Object__PARAMS__C)
+                  800166ac    00000018     abc_pe66.oe66 (.const:ti_sysbios_knl_Queue_Object__PARAMS__C)
+                  800166c4    00000014     ti.drv.i2c.ae66 : I2C_v1.oe66 (.const:I2C_v1_FxnTable)
+                  800166d8    00000010                     : I2C_drv.oe66 (.const:I2C_defaultParams)
+                  800166e8    00000010     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_EventCombiner_EVTMASK__C)
+                  800166f8    00000008     abc_pe66.oe66 (.const:ti_sysbios_knl_Idle_funcList__C)
+                  80016700    00000008     abc_pe66.oe66 (.const:xdc_runtime_Startup_firstFxns__A)
+                  80016708    00000008     abc_pe66.oe66 (.const:xdc_runtime_Startup_firstFxns__C)
+                  80016710    00000008     abc_pe66.oe66 (.const:xdc_runtime_Startup_lastFxns__C)
+                  80016718    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_EventCombiner_Module__diagsEnabled__C)
+                  8001671c    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_EventCombiner_Module__diagsIncluded__C)
+                  80016720    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_EventCombiner_Module__diagsMask__C)
+                  80016724    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Exception_E_exceptionMax__C)
+                  80016728    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Exception_exceptionHook__C)
+                  8001672c    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Exception_externalHook__C)
+                  80016730    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Exception_internalHook__C)
+                  80016734    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Exception_nmiHook__C)
+                  80016738    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_E_alreadyDefined__C)
+                  8001673c    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_E_handleNotFound__C)
+                  80016740    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_E_invalidIntNum__C)
+                  80016744    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_LD_end__C)
+                  80016748    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_LM_begin__C)
+                  8001674c    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_Module__diagsEnabled__C)
+                  80016750    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_Module__diagsIncluded__C)
+                  80016754    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_Module__diagsMask__C)
+                  80016758    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_Module__loggerFxn1__C)
+                  8001675c    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_Module__loggerFxn8__C)
+                  80016760    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_Module__loggerObj__C)
+                  80016764    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c66_Cache_E_invalidL1CacheSize__C)
+                  80016768    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c66_Cache_E_invalidL2CacheSize__C)
+                  8001676c    00000004     abc_pe66.oe66 (.const:ti_sysbios_family_c66_Cache_atomicBlockSize__C)
+                  80016770    00000004     abc_pe66.oe66 (.const:ti_sysbios_gates_GateMutex_A_badContext__C)
+                  80016774    00000004     abc_pe66.oe66 (.const:ti_sysbios_gates_GateMutex_Instance_State_sem__O)
+                  80016778    00000004     abc_pe66.oe66 (.const:ti_sysbios_gates_GateMutex_Module__diagsEnabled__C)
+                  8001677c    00000004     abc_pe66.oe66 (.const:ti_sysbios_gates_GateMutex_Module__diagsIncluded__C)
+                  80016780    00000004     abc_pe66.oe66 (.const:ti_sysbios_gates_GateMutex_Module__diagsMask__C)
+                  80016784    00000004     abc_pe66.oe66 (.const:ti_sysbios_hal_Hwi_E_stackOverflow__C)
+                  80016788    00000004     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_A_align__C)
+                  8001678c    00000004     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_A_heapSize__C)
+                  80016790    00000004     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_A_invalidFree__C)
+                  80016794    00000004     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_A_zeroBlock__C)
+                  80016798    00000004     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_E_memory__C)
+                  8001679c    00000004     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_Module__diagsEnabled__C)
+                  800167a0    00000004     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_Module__diagsIncluded__C)
+                  800167a4    00000004     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_Module__diagsMask__C)
+                  800167a8    00000004     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_Module__gateObj__C)
+                  800167ac    00000004     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_Object__count__C)
+                  800167b0    00000004     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_reqAlign__C)
+                  800167b4    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Clock_LM_begin__C)
+                  800167b8    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Clock_LM_tick__C)
+                  800167bc    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Clock_LW_delayed__C)
+                  800167c0    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Clock_Module_State_clockQ__O)
+                  800167c4    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Clock_Module__diagsEnabled__C)
+                  800167c8    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Clock_Module__diagsIncluded__C)
+                  800167cc    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Clock_Module__diagsMask__C)
+                  800167d0    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Clock_Module__loggerFxn1__C)
+                  800167d4    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Clock_Module__loggerFxn2__C)
+                  800167d8    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Clock_Module__loggerObj__C)
+                  800167dc    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_A_badContext__C)
+                  800167e0    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Idle_funcList__A)
+                  800167e4    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_A_noEvents__C)
+                  800167e8    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_A_overflow__C)
+                  800167ec    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_A_pendTaskDisabled__C)
+                  800167f0    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_Instance_State_pendQ__O)
+                  800167f4    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_LM_pend__C)
+                  800167f8    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_LM_post__C)
+                  800167fc    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_Module__diagsEnabled__C)
+                  80016800    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_Module__diagsIncluded__C)
+                  80016804    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_Module__diagsMask__C)
+                  80016808    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_Module__loggerFxn2__C)
+                  8001680c    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_Module__loggerFxn4__C)
+                  80016810    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_Module__loggerObj__C)
+                  80016814    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Swi_LD_end__C)
+                  80016818    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Swi_LM_begin__C)
+                  8001681c    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Swi_LM_post__C)
+                  80016820    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Swi_Module__diagsEnabled__C)
+                  80016824    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Swi_Module__diagsIncluded__C)
+                  80016828    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Swi_Module__diagsMask__C)
+                  8001682c    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Swi_Module__loggerFxn1__C)
+                  80016830    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Swi_Module__loggerFxn4__C)
+                  80016834    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Swi_Module__loggerObj__C)
+                  80016838    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Swi_Object__count__C)
+                  8001683c    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_E_spOutOfBounds__C)
+                  80016840    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_E_stackOverflow__C)
+                  80016844    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_LD_block__C)
+                  80016848    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_LD_exit__C)
+                  8001684c    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_LD_ready__C)
+                  80016850    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_LM_switch__C)
+                  80016854    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_Module_State_inactiveQ__O)
+                  80016858    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_Module__diagsEnabled__C)
+                  8001685c    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_Module__diagsIncluded__C)
+                  80016860    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_Module__diagsMask__C)
+                  80016864    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_Module__loggerFxn2__C)
+                  80016868    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_Module__loggerFxn4__C)
+                  8001686c    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_Module__loggerObj__C)
+                  80016870    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_Object__count__C)
+                  80016874    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_allBlockedFunc__C)
+                  80016878    00000004     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_numConstructedTasks__C)
+                  8001687c    00000004     abc_pe66.oe66 (.const:ti_sysbios_timers_dmtimer_Timer_E_cannotSupport__C)
+                  80016880    00000004     abc_pe66.oe66 (.const:ti_sysbios_timers_dmtimer_Timer_E_freqMismatch__C)
+                  80016884    00000004     abc_pe66.oe66 (.const:ti_sysbios_timers_dmtimer_Timer_Module__diagsEnabled__C)
+                  80016888    00000004     abc_pe66.oe66 (.const:ti_sysbios_timers_dmtimer_Timer_Module__diagsIncluded__C)
+                  8001688c    00000004     abc_pe66.oe66 (.const:ti_sysbios_timers_dmtimer_Timer_Module__diagsMask__C)
+                  80016890    00000004     abc_pe66.oe66 (.const:ti_sysbios_timers_dmtimer_Timer_numTimerDevices__C)
+                  80016894    00000004     abc_pe66.oe66 (.const:xdc_runtime_Assert_E_assertFailed__C)
+                  80016898    00000004     abc_pe66.oe66 (.const:xdc_runtime_Core_A_initializedParams__C)
+                  8001689c    00000004     abc_pe66.oe66 (.const:xdc_runtime_Core_Module__diagsEnabled__C)
+                  800168a0    00000004     abc_pe66.oe66 (.const:xdc_runtime_Core_Module__diagsIncluded__C)
+                  800168a4    00000004     abc_pe66.oe66 (.const:xdc_runtime_Core_Module__diagsMask__C)
+                  800168a8    00000004     abc_pe66.oe66 (.const:xdc_runtime_Error_E_memory__C)
+                  800168ac    00000004     abc_pe66.oe66 (.const:xdc_runtime_Error_Module__diagsEnabled__C)
+                  800168b0    00000004     abc_pe66.oe66 (.const:xdc_runtime_Error_Module__diagsIncluded__C)
+                  800168b4    00000004     abc_pe66.oe66 (.const:xdc_runtime_Error_Module__diagsMask__C)
+                  800168b8    00000004     abc_pe66.oe66 (.const:xdc_runtime_Error_Module__loggerFxn8__C)
+                  800168bc    00000004     abc_pe66.oe66 (.const:xdc_runtime_Error_Module__loggerObj__C)
+                  800168c0    00000004     abc_pe66.oe66 (.const:xdc_runtime_Error_policyFxn__C)
+                  800168c4    00000004     abc_pe66.oe66 (.const:xdc_runtime_Error_policy__C)
+                  800168c8    00000004     abc_pe66.oe66 (.const:xdc_runtime_Error_raiseHook__C)
+                  800168cc    00000004     abc_pe66.oe66 (.const:xdc_runtime_IGateProvider_Interface__BASE__C)
+                  800168d0    00000004     abc_pe66.oe66 (.const:xdc_runtime_IHeap_Interface__BASE__C)
+                  800168d4    00000004     abc_pe66.oe66 (.const:xdc_runtime_IModule_Interface__BASE__C)
+                  800168d8    00000004     abc_pe66.oe66 (.const:xdc_runtime_Log_L_error__C)
+                  800168dc    00000004     abc_pe66.oe66 (.const:xdc_runtime_Memory_defaultHeapInstance__C)
+                  800168e0    00000004     abc_pe66.oe66 (.const:xdc_runtime_Startup_execImpl__C)
+                  800168e4    00000004     abc_pe66.oe66 (.const:xdc_runtime_Startup_maxPasses__C)
+                  800168e8    00000004     abc_pe66.oe66 (.const:xdc_runtime_Startup_sfxnRts__C)
+                  800168ec    00000004     abc_pe66.oe66 (.const:xdc_runtime_Startup_sfxnTab__C)
+                  800168f0    00000004     abc_pe66.oe66 (.const:xdc_runtime_SysMin_bufSize__C)
+                  800168f4    00000004     abc_pe66.oe66 (.const:xdc_runtime_SysMin_outputFunc__C)
+                  800168f8    00000004     abc_pe66.oe66 (.const:xdc_runtime_System_Module__gateObj__C)
+                  800168fc    00000004     abc_pe66.oe66 (.const:xdc_runtime_System_abortFxn__C)
+                  80016900    00000004     abc_pe66.oe66 (.const:xdc_runtime_System_exitFxn__C)
+                  80016904    00000004     abc_pe66.oe66 (.const:xdc_runtime_System_extendFxn__C)
+                  80016908    00000004     abc_pe66.oe66 (.const:xdc_runtime_System_maxAtexitHandlers__C)
+                  8001690c    00000004     abc_pe66.oe66 (.const:xdc_runtime_Text_charTab__C)
+                  80016910    00000004     abc_pe66.oe66 (.const:xdc_runtime_Text_nameEmpty__C)
+                  80016914    00000004     abc_pe66.oe66 (.const:xdc_runtime_Text_nameStatic__C)
+                  80016918    00000004     abc_pe66.oe66 (.const:xdc_runtime_Text_nameUnknown__C)
+                  8001691c    00000004     abc_pe66.oe66 (.const:xdc_runtime_Text_nodeTab__C)
+                  80016920    00000004     abc_pe66.oe66 (.const:xdc_runtime_Text_visitRopeFxn__C)
+                  80016924    00000002     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Exception_useInternalBuffer__C)
+                  80016926    00000002     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_Module__id__C)
+                  80016928    00000002     abc_pe66.oe66 (.const:ti_sysbios_family_c64p_Hwi_Module__loggerDefined__C)
+                  8001692a    00000002     abc_pe66.oe66 (.const:ti_sysbios_family_c66_Cache_Module__id__C)
+                  8001692c    00000002     abc_pe66.oe66 (.const:ti_sysbios_family_c66_Cache_registerRTSSynch__C)
+                  8001692e    00000002     abc_pe66.oe66 (.const:ti_sysbios_gates_GateMutex_Module__id__C)
+                  80016930    00000002     abc_pe66.oe66 (.const:ti_sysbios_hal_Hwi_Module__id__C)
+                  80016932    00000002     abc_pe66.oe66 (.const:ti_sysbios_heaps_HeapMem_Module__id__C)
+                  80016934    00000002     abc_pe66.oe66 (.const:ti_sysbios_knl_Clock_Module__id__C)
+                  80016936    00000002     abc_pe66.oe66 (.const:ti_sysbios_knl_Clock_Module__loggerDefined__C)
+                  80016938    00000002     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_Module__id__C)
+                  8001693a    00000002     abc_pe66.oe66 (.const:ti_sysbios_knl_Semaphore_Module__loggerDefined__C)
+                  8001693c    00000002     abc_pe66.oe66 (.const:ti_sysbios_knl_Swi_Module__id__C)
+                  8001693e    00000002     abc_pe66.oe66 (.const:ti_sysbios_knl_Swi_Module__loggerDefined__C)
+                  80016940    00000002     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_Module__id__C)
+                  80016942    00000002     abc_pe66.oe66 (.const:ti_sysbios_knl_Task_Module__loggerDefined__C)
+                  80016944    00000002     abc_pe66.oe66 (.const:ti_sysbios_timers_dmtimer_Timer_Module__id__C)
+                  80016946    00000002     abc_pe66.oe66 (.const:ti_sysbios_timers_dmtimer_Timer_checkFrequency__C)
+                  80016948    00000002     abc_pe66.oe66 (.const:ti_sysbios_timers_dmtimer_Timer_startupNeeded__C)
+                  8001694a    00000002     abc_pe66.oe66 (.const:xdc_runtime_Core_Module__id__C)
+                  8001694c    00000002     abc_pe66.oe66 (.const:xdc_runtime_Error_Module__loggerDefined__C)
+                  8001694e    00000002     abc_pe66.oe66 (.const:xdc_runtime_Error_maxDepth__C)
+                  80016950    00000002     abc_pe66.oe66 (.const:xdc_runtime_Main_Module__id__C)
+                  80016952    00000002     abc_pe66.oe66 (.const:xdc_runtime_Memory_Module__id__C)
+                  80016954    00000002     abc_pe66.oe66 (.const:xdc_runtime_SysMin_flushAtExit__C)
+                  80016956    00000002     abc_pe66.oe66 (.const:xdc_runtime_Text_charCnt__C)
+                  80016958    00000002     abc_pe66.oe66 (.const:xdc_runtime_Text_isLoaded__C)
+                  8001695a    00000002     abc_pe66.oe66 (.const:xdc_runtime_Text_registryModsLastId__C)
+                  8001695c    00000002     abc_pe66.oe66 (.const:xdc_runtime_Text_unnamedModsLastId__C)
+
+.fardata   0    80017960    00000c3c     UNINITIALIZED
+                  80017960    00000400     abc_pe66.oe66 (.fardata:ti_sysbios_family_c64p_EventCombiner_Module__state__V)
+                  80017d60    000000c8     ti.drv.i2c.ae66 : I2C_soc.oe66 (.fardata:i2cInitCfg)
+                  80017e28    000000c0     abc_pe66.oe66 (.fardata:ti_sysbios_timers_dmtimer_Timer_Module_State_0_device__A)
+                  80017ee8    000000b8     abc_pe66.oe66 (.fardata:ti_sysbios_knl_Task_Object__table__V)
+                  80017fa0    000000a8     ti.drv.i2c.ae66 : I2C_soc.oe66 (.fardata:I2C_config)
+                  80018048    00000080     abc_pe66.oe66 (.fardata:ti_sysbios_knl_Swi_Module_State_0_readyQ__A)
+                  800180c8    00000080     abc_pe66.oe66 (.fardata:ti_sysbios_knl_Task_Module_State_0_readyQ__A)
+                  80018148    00000080     abc_pe66.oe66 (.fardata:ti_sysbios_timers_dmtimer_Timer_Module_State_0_intFreqs__A)
+                  800181c8    0000006c     abc_pe66.oe66 (.fardata:ti_sysbios_family_c64p_Hwi_Module__state__V)
+                  80018234    00000004     rts6600_elf.lib : _lock.c.obj (.fardata:_lock)
+                  80018238    00000060     abc_pe66.oe66 (.fardata:ti_sysbios_timers_dmtimer_Timer_Object__table__V)
+                  80018298    00000048     abc_pe66.oe66 (.fardata:ti_sysbios_knl_Task_Module__state__V)
+                  800182e0    00000040     abc_pe66.oe66 (.fardata:ti_sysbios_gates_GateMutex_Object__table__V)
+                  80018320    00000040     abc_pe66.oe66 (.fardata:ti_sysbios_timers_dmtimer_Timer_Module_State_0_handles__A)
+                  80018360    00000030     ti.osal.ae66 : Utils_tirtos.oe66 (.fardata:gOsal_HwAttrs)
+                  80018390    00000030     abc_pe66.oe66 (.fardata:ti_sysbios_family_c64p_Exception_Module__state__V)
+                  800183c0    00000030     abc_pe66.oe66 (.fardata:ti_sysbios_family_c64p_Hwi_Object__table__V)
+                  800183f0    00000030     abc_pe66.oe66 (.fardata:ti_sysbios_knl_Swi_Object__table__V)
+                  80018420    0000002c     abc_pe66.oe66 (.fardata:ti_sysbios_knl_Clock_Module__state__V)
+                  8001844c    00000024     abc_pe66.oe66 (.fardata:ti_sysbios_BIOS_Module__state__V)
+                  80018470    00000020     abc_pe66.oe66 (.fardata:ti_sysbios_knl_Clock_Object__table__V)
+                  80018490    00000020     abc_pe66.oe66 (.fardata:xdc_runtime_Error_IgnoreBlock)
+                  800184b0    00000020     abc_pe66.oe66 (.fardata:xdc_runtime_System_Module_State_0_atexitHandlers__A)
+                  800184d0    0000001c     abc_pe66.oe66 (.fardata:ti_sysbios_knl_Swi_Module__state__V)
+                  800184ec    00000004     rts6600_elf.lib : _lock.c.obj (.fardata:_unlock)
+                  800184f0    00000018     abc_pe66.oe66 (.fardata:ti_sysbios_heaps_HeapMem_Object__table__V)
+                  80018508    00000014     abc_pe66.oe66 (.fardata:ti_sysbios_timers_dmtimer_Timer_Module__state__V)
+                  8001851c    00000004     abc_pe66.oe66 (.fardata:xdc_runtime_Memory_Module__state__V)
+                  80018520    00000010     abc_pe66.oe66 (.fardata:ti_sysbios_hal_Hwi_Object__table__V)
+                  80018530    0000000c     rts6600_elf.lib : exit.c.obj (.fardata)
+                  8001853c    0000000c     abc_pe66.oe66 (.fardata:xdc_runtime_SysMin_Module__state__V)
+                  80018548    00000008     abc_pe66.oe66 (.fardata:ti_sysbios_family_c64p_Hwi_Module__root__V)
+                  80018550    00000008     abc_pe66.oe66 (.fardata:ti_sysbios_gates_GateHwi_Module__root__V)
+                  80018558    00000008     abc_pe66.oe66 (.fardata:ti_sysbios_gates_GateMutex_Module__root__V)
+                  80018560    00000008     abc_pe66.oe66 (.fardata:ti_sysbios_heaps_HeapMem_Module__root__V)
+                  80018568    00000008     abc_pe66.oe66 (.fardata:ti_sysbios_knl_Queue_Module__root__V)
+                  80018570    00000008     abc_pe66.oe66 (.fardata:ti_sysbios_knl_Semaphore_Module__root__V)
+                  80018578    00000008     abc_pe66.oe66 (.fardata:xdc_runtime_Registry_Module__state__V)
+                  80018580    00000008     abc_pe66.oe66 (.fardata:xdc_runtime_Startup_Module__state__V)
+                  80018588    00000008     abc_pe66.oe66 (.fardata:xdc_runtime_System_Module__state__V)
+                  80018590    00000004     abc_pe66.oe66 (.fardata:ti_sysbios_gates_GateHwi_Object__table__V)
+                  80018594    00000002     abc_pe66.oe66 (.fardata:xdc_runtime_Error_Module__state__V)
+                  80018596    00000002     --HOLE--
+                  80018598    00000004     abc_pe66.oe66 (.fardata:ti_sysbios_knl_Task_Module_State_0_idleTask__A)
+
+.cio       0    800185a0    00000120     UNINITIALIZED
+                  800185a0    00000120     rts6600_elf.lib : trgmsg.c.obj (.cio)
+
+.switch    0    800186ec    00000010     
+                  800186ec    00000010     ti.csl.ae66 : i2c.oe66 (.switch:I2COwnAddressSet)
+
+MODULE SUMMARY
+
+       Module                       code    ro data   rw data
+       ------                       ----    -------   -------
+    .\
+       abc.obj                      2944    52        4      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       2944    52        4      
+                                                             
+    D:\257786ccs21\abc2\Debug\configPkg\package\cfg\
+       abc_pe66.oe66                4384    10157     11910  
+    +--+----------------------------+-------+---------+---------+
+       Total:                       4384    10157     11910  
+                                                             
+    C:\ti\processor_sdk_rtos_am57xx_11_01_00_00\bios_6_76_03_01\packages\ti\targets\rts6000\lib\boot.ae66
+       autoinit.oe66                384     0         0      
+       boot.oe66                    160     0         0      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       544     0         0      
+                                                             
+    C:\ti\processor_sdk_rtos_am57xx_11_01_00_00\bios_6_76_03_01\packages\ti\targets\rts6000\lib\ti.targets.rts6000.ae66
+       System.oe66                  3232    24        0      
+       Text.oe66                    1824    64        0      
+       Error.oe66                   1184    88        0      
+       Startup.oe66                 896     44        0      
+       Core-mem.oe66                896     0         0      
+       SysMin.oe66                  704     0         0      
+       Memory.oe66                  448     0         0      
+       Core-smem.oe66               416     0         0      
+       Assert.oe66                  192     4         0      
+       Core-params.oe66             160     0         0      
+       Core-label.oe66              128     0         0      
+       Gate.oe66                    64      0         0      
+       Registry.oe66                64      0         0      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       10208   224       0      
+                                                             
+    C:\ti\processor_sdk_rtos_am57xx_11_01_00_00\pdk_am57xx_1_0_21\packages\ti\csl\lib\am572x\c66\release\ti.csl.ae66
+       i2c.oe66                     1440    16        0      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       1440    16        0      
+                                                             
+    C:\ti\processor_sdk_rtos_am57xx_11_01_00_00\pdk_am57xx_1_0_21\packages\ti\drv\i2c\lib\am572x\c66\release\ti.drv.i2c.ae66
+       I2C_v1.oe66                  8896    20        0      
+       I2C_soc.oe66                 0       0         748    
+       I2C_drv.oe66                 448     56        4      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       9344    76        752    
+                                                             
+    C:\ti\processor_sdk_rtos_am57xx_11_01_00_00\pdk_am57xx_1_0_21\packages\ti\osal\lib\tirtos\c66\release\ti.osal.ae66
+       SemaphoreP_tirtos.oe66       928     32        2880   
+       HwiP_tirtos.oe66             896     28        1280   
+       RegisterIntr_tirtos.oe66     736     0         0      
+       EventCombinerP_tirtos.oe66   672     0         0      
+       Utils_tirtos.oe66            160     0         72     
+    +--+----------------------------+-------+---------+---------+
+       Total:                       3392    60        4232   
+                                                             
+    C:\ti\ti-cgt-c6000_8.3.15\lib\rts6600_elf.lib
+       imath64.c.obj                672     0         0      
+       trgmsg.c.obj                 224     0         288    
+       copy_decompress_rle.c.obj    288     0         0      
+       exit.c.obj                   256     0         12     
+       cpy_tbl.c.obj                256     0         0      
+       hostwrite.c.obj              224     0         0      
+       llshift.c.obj                224     0         0      
+       memset.c.obj                 224     0         0      
+       divu.asm.obj                 192     0         0      
+       tls.c.obj                    192     0         0      
+       memcpy64.asm.obj             160     0         0      
+       remu.asm.obj                 160     0         0      
+       _lock.c.obj                  96      0         8      
+       args_main.c.obj              64      0         0      
+       strasg.asm.obj               64      0         0      
+       _data_synch.c.obj            32      0         0      
+       copy_decompress_none.c.obj   32      0         0      
+       startup.c.obj                32      0         0      
+       hostopen.c.obj               0       0         8      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       3392    0         316    
+                                                             
+    D:\257786ccs21\abc2\src\sysbios\sysbios.ae66
+       BIOS.obj                     30272   1304      0      
+       c64p_Hwi_disp_always.obj     512     0         0      
+       c64p_Exception_asm.obj       384     0         0      
+       c62_TaskSupport_asm.obj      224     0         0      
+       c64p_Hwi_asm_switch.obj      192     0         0      
+       c64p_Hwi_asm.obj             160     0         0      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       31744   1304      0      
+                                                             
+       Stack:                       0       0         4096   
+       Linker Generated:            0       2412      0      
+    +--+----------------------------+-------+---------+---------+
+       Grand Total:                 67392   14301     21310  
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 80019348 records: 5, size/record: 8, table size: 40
+	.fardata: load addr=80018a00, load size=0000090a bytes, run addr=80017960, run size=00000c3c bytes, compression=rle
+	.rodata: load addr=8001930a, load size=00000012 bytes, run addr=800186e0, run size=0000000c bytes, compression=rle
+	.neardata: load addr=8001931c, load size=0000000c bytes, run addr=800186c4, run size=0000001c bytes, compression=rle
+	.far: load addr=80019328, load size=0000000b bytes, run addr=80010540, run size=000035c8 bytes, compression=rle
+	.bss: load addr=80019333, load size=00000009 bytes, run addr=800186c0, run size=00000004 bytes, compression=rle
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 8001933c records: 2, size/record: 4, table size: 8
+	index: 0, handler: __TI_decompress_rle24
+	index: 1, handler: __TI_decompress_none
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                                                                    
+-------   ----                                                                    
+8000fc40  C$$EXIT                                                                 
+8000e498  C$$IO$$                                                                 
+8000d600  EventCombinerP_GroupRegisterInt                                         
+8000a120  EventCombinerP_SingleRegisterInt                                        
+8000f640  EventCombinerP_disableEvent                                             
+8000f660  EventCombinerP_dispatchPlug                                             
+8000f680  EventCombinerP_enableEvent                                              
+8000d680  EventCombinerP_getHwi                                                   
+8000bb00  HOSTwrite                                                               
+8000f6a0  HwiP_Params_init                                                        
+80006ae0  HwiP_create                                                             
+8000ca20  HwiP_delete                                                             
+8000f6c0  HwiP_disable                                                            
+8000f6e0  HwiP_disableInterrupt                                                   
+8000f700  HwiP_enableInterrupt                                                    
+8000f720  HwiP_restore                                                            
+8000f740  I2CAutoIdleDisable                                                      
+8000e200  I2CBufferStatus                                                         
+8000f760  I2CConfig                                                               
+8000f780  I2CControllerBusBusy                                                    
+8000f7a0  I2CControllerControl                                                    
+8000f7c0  I2CControllerDataGet                                                    
+8000f7e0  I2CControllerDataPut                                                    
+8000ebc0  I2CControllerDisable                                                    
+8000f800  I2CControllerEnable                                                     
+8000f820  I2CControllerEnableFreeRun                                              
+8000f840  I2CControllerGetSysTest                                                 
+8000c120  I2CControllerInitExpClk                                                 
+8000f860  I2CControllerIntClearEx                                                 
+8000f880  I2CControllerIntDisableEx                                               
+8000f8a0  I2CControllerIntEnableEx                                                
+8000f8c0  I2CControllerIntRawStatus                                               
+8000f8e0  I2CControllerIntRawStatusEx                                             
+8000f900  I2CControllerIntStatus                                                  
+8000f920  I2CControllerSetSysTest                                                 
+8000f940  I2CControllerStart                                                      
+8000f960  I2CControllerStop                                                       
+8000f980  I2CControllerTargetAddrSet                                              
+8000f9a0  I2CDataCountGet                                                         
+8000ec00  I2CFIFOClear                                                            
+8000f9c0  I2CGetEnabledIntStatus                                                  
+8000ec40  I2COwnAddressSet                                                        
+8000f9e0  I2CSetDataCount                                                         
+8000fa00  I2CSoftReset                                                            
+8000fa20  I2CSyscInit                                                             
+8000fa40  I2CSystemStatusGet                                                      
+8000fa60  I2CTargetDataGet                                                        
+8000fa80  I2CTargetIntClearEx                                                     
+8000faa0  I2CTargetIntDisableEx                                                   
+8000fac0  I2CTargetIntEnableEx                                                    
+8000fae0  I2CTargetIntRawStatus                                                   
+8000fb00  I2C_Params_init                                                         
+8000fb20  I2C_close                                                               
+80017fa0  I2C_config                                                              
+800166d8  I2C_defaultParams                                                       
+80016468  I2C_defaultTransaction                                                  
+8000cac0  I2C_init                                                                
+8000ec80  I2C_open                                                                
+8000ecc0  I2C_transactionInit                                                     
+8000e260  I2C_transfer                                                            
+800166c4  I2C_v1_FxnTable                                                         
+80013980  I2cObjects                                                              
+80001198  Init_interrupt_mcasp1_rcv                                               
+800011ec  Init_interrupt_mcasp1_xmt                                               
+80000cc0  Init_mcasp1_rcv                                                         
+80000ea0  Init_mcasp1_xmt                                                         
+8000ed00  Osal_DebugP_assert                                                      
+8000cb60  Osal_DeleteInterrupt                                                    
+8000ed40  Osal_DisableInterrupt                                                   
+8000ed80  Osal_EnableInterrupt                                                    
+80009280  Osal_RegisterInterrupt                                                  
+8000edc0  Osal_RegisterInterrupt_initParams                                       
+8000e320  Osal_getHwAttrs                                                         
+8000e380  SemaphoreP_Params_init                                                  
+80007ec0  SemaphoreP_create                                                       
+8000cc00  SemaphoreP_delete                                                       
+8000e3e0  SemaphoreP_pend                                                         
+8000ee00  SemaphoreP_post                                                         
+8000ee00  SemaphoreP_postFromClock                                                
+8000ee00  SemaphoreP_postFromISR                                                  
+80001240  Startup_mcasp1_rcv                                                      
+80001334  Startup_mcasp1_xmt                                                      
+80000c70  Turn_on_mcasp1                                                          
+80000000  __ASM__                                                                 
+800185a0  __CIOBUF_                                                               
+80000048  __ISA__                                                                 
+80000060  __PLAT__                                                                
+80000088  __TARG__                                                                
+80019348  __TI_CINIT_Base                                                         
+80019370  __TI_CINIT_Limit                                                        
+8001933c  __TI_Handler_Table_Base                                                 
+80019344  __TI_Handler_Table_Limit                                                
+UNDEFED   __TI_INITARRAY_Base                                                     
+UNDEFED   __TI_INITARRAY_Limit                                                    
+80017960  __TI_STACK_END                                                          
+00001000  __TI_STACK_SIZE                                                         
+800186c0  __TI_STATIC_BASE                                                        
+UNDEFED   __TI_TLS_INIT_Base                                                      
+UNDEFED   __TI_TLS_INIT_Limit                                                     
+80018530  __TI_cleanup_ptr                                                        
+8000fc60  __TI_decompress_none                                                    
+8000fc80  __TI_decompress_rle24                                                   
+80018534  __TI_dtors_ptr                                                          
+80018538  __TI_enable_exit_profile_output                                         
+ffffffff  __TI_pprof_out_hndl                                                     
+ffffffff  __TI_prof_data_size                                                     
+ffffffff  __TI_prof_data_start                                                    
+8000d700  __TI_readmsg                                                            
+8000c660  __TI_tls_init                                                           
+8000e440  __TI_writemsg                                                           
+800000b0  __TRDR__                                                                
+ffffffff  __binit__                                                               
+8000c1e0  __c6xabi_divu                                                           
+80006d20  __c6xabi_divull                                                         
+8000d780  __c6xabi_llshl                                                          
+8000e4a0  __c6xabi_llshru                                                         
+8000cca0  __c6xabi_remu                                                           
+8000ee40  __c6xabi_strasgi_64plus                                                 
+ffffffff  __c_args__                                                              
+8000c1e0  __divu                                                                  
+8000cca0  __remu                                                                  
+8000ee40  __strasgi_64plus                                                        
+8000ee80  _args_main                                                              
+00000000  _argsize                                                                
+80009400  _auto_init_elf                                                          
+8000cd40  _c_int00                                                                
+80018234  _lock                                                                   
+8000fb80  _nop                                                                    
+8000fba0  _register_lock                                                          
+8000fbc0  _register_synch_api                                                     
+8000fbe0  _register_unlock                                                        
+80016960  _stack                                                                  
+8000e500  _subcull                                                                
+8000fc00  _system_post_cinit                                                      
+800184ec  _unlock                                                                 
+8000fc40  abort                                                                   
+ffffffff  binit                                                                   
+800186e8  clock0                                                                  
+8000b500  copy_in                                                                 
+8000bbe0  exit                                                                    
+800186d4  gOsalHwiAllocCnt                                                        
+800186d8  gOsalHwiPeak                                                            
+800186c4  gOsalSemAllocCnt                                                        
+800186c8  gOsalSemPeak                                                            
+800186cc  gOsalTimerAllocCnt                                                      
+800186d0  gOsalTimerPeak                                                          
+80018360  gOsal_HwAttrs                                                           
+800186e4  hwi13                                                                   
+80017d60  i2cInitCfg                                                              
+8000168c  main                                                                    
+8000ce80  memcpy                                                                  
+8000bcc0  memset                                                                  
+80013b00  parmbuf                                                                 
+800016c8  pierwszy_task                                                           
+800186c0  probka                                                                  
+800016ac  przerwanie_rcv                                                          
+800186e0  task0                                                                   
+8001844c  ti_sysbios_BIOS_Module__state__V                                        
+8000f180  ti_sysbios_BIOS_RtsGateProxy_Handle__label__S                           
+8000fca0  ti_sysbios_BIOS_RtsGateProxy_enter__E                                   
+8000fcc0  ti_sysbios_BIOS_RtsGateProxy_leave__E                                   
+800100c0  ti_sysbios_BIOS_RtsGateProxy_query__E                                   
+8000d880  ti_sysbios_BIOS_atExitFunc__I                                           
+8000e620  ti_sysbios_BIOS_errorRaiseHook__I                                       
+8000ef00  ti_sysbios_BIOS_exitFunc__I                                             
+8000fce0  ti_sysbios_BIOS_getCpuFreq__E                                           
+8000fd00  ti_sysbios_BIOS_linkedWithIncorrectBootLibrary__E                       
+8000fd20  ti_sysbios_BIOS_nullFunc__I                                             
+8000d900  ti_sysbios_BIOS_registerRTSLock__I                                      
+8000e680  ti_sysbios_BIOS_removeRTSLock__I                                        
+8000ef40  ti_sysbios_BIOS_rtsLock__I                                              
+8000ef80  ti_sysbios_BIOS_rtsUnlock__I                                            
+8000fd40  ti_sysbios_BIOS_setThreadType__E                                        
+8000e6e0  ti_sysbios_BIOS_startFunc__I                                            
+8000fd60  ti_sysbios_BIOS_start__E                                                
+8000fd80  ti_sysbios_family_c62_TaskSupport_Module__startupDone__S                
+8000eec0  ti_sysbios_family_c62_TaskSupport_buildTaskStack                        
+8000fda0  ti_sysbios_family_c62_TaskSupport_checkStack__E                         
+8000fc20  ti_sysbios_family_c62_TaskSupport_glue                                  
+8000e740  ti_sysbios_family_c62_TaskSupport_start__E                              
+8000d800  ti_sysbios_family_c62_TaskSupport_swap__E                               
+800163d4  ti_sysbios_family_c64p_EventCombiner_A_invalidEventId__C                
+800166e8  ti_sysbios_family_c64p_EventCombiner_EVTMASK__C                         
+80016644  ti_sysbios_family_c64p_EventCombiner_E_unpluggedEvent__C                
+80016718  ti_sysbios_family_c64p_EventCombiner_Module__diagsEnabled__C            
+8001671c  ti_sysbios_family_c64p_EventCombiner_Module__diagsIncluded__C           
+80016720  ti_sysbios_family_c64p_EventCombiner_Module__diagsMask__C               
+8001589e  ti_sysbios_family_c64p_EventCombiner_Module__id__C                      
+80017960  ti_sysbios_family_c64p_EventCombiner_Module__state__V                   
+8000efc0  ti_sysbios_family_c64p_EventCombiner_Module_startup__E                  
+80009700  ti_sysbios_family_c64p_EventCombiner_disableEvent__E                    
+800082c0  ti_sysbios_family_c64p_EventCombiner_dispatchPlug__E                    
+80006f60  ti_sysbios_family_c64p_EventCombiner_dispatch__E                        
+80009880  ti_sysbios_family_c64p_EventCombiner_enableEvent__E                     
+8000e7a0  ti_sysbios_family_c64p_EventCombiner_unused__E                          
+80016724  ti_sysbios_family_c64p_Exception_E_exceptionMax__C                      
+80016662  ti_sysbios_family_c64p_Exception_Module__id__C                          
+80018390  ti_sysbios_family_c64p_Exception_Module__state__V                       
+8000cf20  ti_sysbios_family_c64p_Exception_Module_startup__E                      
+80009580  ti_sysbios_family_c64p_Exception_dispatch__E                            
+80016728  ti_sysbios_family_c64p_Exception_exceptionHook__C                       
+8001672c  ti_sysbios_family_c64p_Exception_externalHook__C                        
+80002740  ti_sysbios_family_c64p_Exception_handler__I                             
+800071a0  ti_sysbios_family_c64p_Exception_internalHandler__I                     
+80016730  ti_sysbios_family_c64p_Exception_internalHook__C                        
+80016734  ti_sysbios_family_c64p_Exception_nmiHook__C                             
+80016924  ti_sysbios_family_c64p_Exception_useInternalBuffer__C                   
+80018800  ti_sysbios_family_c64p_Hwi0                                             
+80016738  ti_sysbios_family_c64p_Hwi_E_alreadyDefined__C                          
+8001673c  ti_sysbios_family_c64p_Hwi_E_handleNotFound__C                          
+80016740  ti_sysbios_family_c64p_Hwi_E_invalidIntNum__C                           
+8000b600  ti_sysbios_family_c64p_Hwi_Instance_finalize__E                         
+8000ad60  ti_sysbios_family_c64p_Hwi_Instance_init__E                             
+80016744  ti_sysbios_family_c64p_Hwi_LD_end__C                                    
+80016748  ti_sysbios_family_c64p_Hwi_LM_begin__C                                  
+8001674c  ti_sysbios_family_c64p_Hwi_Module__diagsEnabled__C                      
+80016750  ti_sysbios_family_c64p_Hwi_Module__diagsIncluded__C                     
+80016754  ti_sysbios_family_c64p_Hwi_Module__diagsMask__C                         
+80016926  ti_sysbios_family_c64p_Hwi_Module__id__C                                
+80016928  ti_sysbios_family_c64p_Hwi_Module__loggerDefined__C                     
+80016758  ti_sysbios_family_c64p_Hwi_Module__loggerFxn1__C                        
+8001675c  ti_sysbios_family_c64p_Hwi_Module__loggerFxn8__C                        
+80016760  ti_sysbios_family_c64p_Hwi_Module__loggerObj__C                         
+80018548  ti_sysbios_family_c64p_Hwi_Module__root__V                              
+8000fdc0  ti_sysbios_family_c64p_Hwi_Module__startupDone__F                       
+8000fdc0  ti_sysbios_family_c64p_Hwi_Module__startupDone__S                       
+800181c8  ti_sysbios_family_c64p_Hwi_Module__state__V                             
+8000a260  ti_sysbios_family_c64p_Hwi_Module_startup__E                            
+80016568  ti_sysbios_family_c64p_Hwi_Object__DESC__C                              
+8001640c  ti_sysbios_family_c64p_Hwi_Object__PARAMS__C                            
+800183c0  ti_sysbios_family_c64p_Hwi_Object__table__V                             
+8000fde0  ti_sysbios_family_c64p_Hwi_Params__init__S                              
+8000fe00  ti_sysbios_family_c64p_Hwi_clearInterrupt__E                            
+8000cfc0  ti_sysbios_family_c64p_Hwi_construct                                    
+8000f000  ti_sysbios_family_c64p_Hwi_destruct                                     
+8000f040  ti_sysbios_family_c64p_Hwi_disableInterrupt__E                          
+800080c0  ti_sysbios_family_c64p_Hwi_dispatchAlways                               
+8000d060  ti_sysbios_family_c64p_Hwi_dispatchC__I                                 
+800063c0  ti_sysbios_family_c64p_Hwi_dispatchCore__I                              
+8000f080  ti_sysbios_family_c64p_Hwi_enableInterrupt__E                           
+8000d100  ti_sysbios_family_c64p_Hwi_eventMap__E                                  
+8000f0c0  ti_sysbios_family_c64p_Hwi_getEventId__E                                
+8000fe20  ti_sysbios_family_c64p_Hwi_getFunc__E                                   
+8000fe40  ti_sysbios_family_c64p_Hwi_getHandle__E                                 
+8000d1a0  ti_sysbios_family_c64p_Hwi_getStackInfo__E                              
+80018800  ti_sysbios_family_c64p_Hwi_int0                                         
+80018820  ti_sysbios_family_c64p_Hwi_int1                                         
+80018940  ti_sysbios_family_c64p_Hwi_int10                                        
+80018960  ti_sysbios_family_c64p_Hwi_int11                                        
+80018980  ti_sysbios_family_c64p_Hwi_int12                                        
+800189a0  ti_sysbios_family_c64p_Hwi_int13                                        
+800189c0  ti_sysbios_family_c64p_Hwi_int14                                        
+800189e0  ti_sysbios_family_c64p_Hwi_int15                                        
+80018840  ti_sysbios_family_c64p_Hwi_int2                                         
+80018860  ti_sysbios_family_c64p_Hwi_int3                                         
+80018880  ti_sysbios_family_c64p_Hwi_int4                                         
+800188a0  ti_sysbios_family_c64p_Hwi_int5                                         
+800188c0  ti_sysbios_family_c64p_Hwi_int6                                         
+800188e0  ti_sysbios_family_c64p_Hwi_int7                                         
+80018900  ti_sysbios_family_c64p_Hwi_int8                                         
+80018920  ti_sysbios_family_c64p_Hwi_int9                                         
+8000cde0  ti_sysbios_family_c64p_Hwi_plug__E                                      
+80007860  ti_sysbios_family_c64p_Hwi_reconfig__E                                  
+8000fe60  ti_sysbios_family_c64p_Hwi_startup__E                                   
+8000e560  ti_sysbios_family_c64p_Hwi_switchAndDispatch__I                         
+8000fe80  ti_sysbios_family_c64p_Hwi_switchFromBootStack__E                       
+8000fea0  ti_sysbios_family_c64p_Hwi_unPluggedInterrupt__I                        
+8000fec0  ti_sysbios_family_c64p_TimestampProvider_Module__startupDone__F         
+8000fec0  ti_sysbios_family_c64p_TimestampProvider_Module__startupDone__S         
+8000fee0  ti_sysbios_family_c64p_TimestampProvider_Module_startup__E              
+8000ff00  ti_sysbios_family_c64p_TimestampProvider_get32__E                       
+8000fce0  ti_sysbios_family_c64p_TimestampProvider_getFreq__E                     
+80016764  ti_sysbios_family_c66_Cache_E_invalidL1CacheSize__C                     
+80016768  ti_sysbios_family_c66_Cache_E_invalidL2CacheSize__C                     
+8001692a  ti_sysbios_family_c66_Cache_Module__id__C                               
+8000e800  ti_sysbios_family_c66_Cache_Module_startup__E                           
+8000ff20  ti_sysbios_family_c66_Cache_RTSSynchInv__I                              
+8000ff40  ti_sysbios_family_c66_Cache_RTSSynchWbInv__I                            
+8000ff60  ti_sysbios_family_c66_Cache_RTSSynchWb__I                               
+8001676c  ti_sysbios_family_c66_Cache_atomicBlockSize__C                          
+80008c00  ti_sysbios_family_c66_Cache_block__I                                    
+8000a3a0  ti_sysbios_family_c66_Cache_getL1DInitSize__I                           
+8000a4e0  ti_sysbios_family_c66_Cache_getL1PInitSize__I                           
+80008da0  ti_sysbios_family_c66_Cache_getL2InitSize__I                            
+8000d980  ti_sysbios_family_c66_Cache_invL1pAll__E                                
+00008000  ti_sysbios_family_c66_Cache_l1dSize                                     
+00008000  ti_sysbios_family_c66_Cache_l1pSize                                     
+00000000  ti_sysbios_family_c66_Cache_l2Size                                      
+80015db8  ti_sysbios_family_c66_Cache_marvalues__C                                
+8001692c  ti_sysbios_family_c66_Cache_registerRTSSynch__C                         
+8000ae80  ti_sysbios_family_c66_Cache_startup__I                                  
+8000ff80  ti_sysbios_family_c66_Cache_wait__E                                     
+8000ffa0  ti_sysbios_family_c66_Cache_wbInv__E                                    
+8000ffc0  ti_sysbios_family_shared_vayu_TimerSupport_Module__startupDone__F       
+8000ffc0  ti_sysbios_family_shared_vayu_TimerSupport_Module__startupDone__S       
+8000ffe0  ti_sysbios_family_shared_vayu_TimerSupport_Module_startup__E            
+80010000  ti_sysbios_family_shared_vayu_TimerSupport_enable__E                    
+8000e5c0  ti_sysbios_family_xxx_Hwi_switchAndRunFunc                              
+8000f100  ti_sysbios_gates_GateHwi_Handle__label__S                               
+80010020  ti_sysbios_gates_GateHwi_Instance_init__E                               
+800164b8  ti_sysbios_gates_GateHwi_Module__FXNS__C                                
+80018550  ti_sysbios_gates_GateHwi_Module__root__V                                
+80016588  ti_sysbios_gates_GateHwi_Object__DESC__C                                
+8001667c  ti_sysbios_gates_GateHwi_Object__PARAMS__C                              
+8000da00  ti_sysbios_gates_GateHwi_Object__create__S                              
+8000f140  ti_sysbios_gates_GateHwi_Object__delete__S                              
+80018590  ti_sysbios_gates_GateHwi_Object__table__V                               
+80010040  ti_sysbios_gates_GateHwi_enter__E                                       
+80010060  ti_sysbios_gates_GateHwi_leave__E                                       
+80010080  ti_sysbios_gates_GateHwi_query__E                                       
+80016770  ti_sysbios_gates_GateMutex_A_badContext__C                              
+8000f180  ti_sysbios_gates_GateMutex_Handle__label__S                             
+80016774  ti_sysbios_gates_GateMutex_Instance_State_sem__O                        
+800100a0  ti_sysbios_gates_GateMutex_Instance_finalize__E                         
+8000f1c0  ti_sysbios_gates_GateMutex_Instance_init__E                             
+800164dc  ti_sysbios_gates_GateMutex_Module__FXNS__C                              
+80016778  ti_sysbios_gates_GateMutex_Module__diagsEnabled__C                      
+8001677c  ti_sysbios_gates_GateMutex_Module__diagsIncluded__C                     
+80016780  ti_sysbios_gates_GateMutex_Module__diagsMask__C                         
+8001692e  ti_sysbios_gates_GateMutex_Module__id__C                                
+80018558  ti_sysbios_gates_GateMutex_Module__root__V                              
+800165a8  ti_sysbios_gates_GateMutex_Object__DESC__C                              
+80016694  ti_sysbios_gates_GateMutex_Object__PARAMS__C                            
+8000da80  ti_sysbios_gates_GateMutex_Object__create__S                            
+8000e860  ti_sysbios_gates_GateMutex_Object__delete__S                            
+800182e0  ti_sysbios_gates_GateMutex_Object__table__V                             
+800084a0  ti_sysbios_gates_GateMutex_enter__E                                     
+8000f200  ti_sysbios_gates_GateMutex_leave__E                                     
+800100c0  ti_sysbios_gates_GateMutex_query__E                                     
+80016784  ti_sysbios_hal_Hwi_E_stackOverflow__C                                   
+8000fdc0  ti_sysbios_hal_Hwi_HwiProxy_Module__startupDone__S                      
+8000fde0  ti_sysbios_hal_Hwi_HwiProxy_Params__init__S                             
+8000fe00  ti_sysbios_hal_Hwi_HwiProxy_clearInterrupt__E                           
+8000f040  ti_sysbios_hal_Hwi_HwiProxy_disableInterrupt__E                         
+8000f080  ti_sysbios_hal_Hwi_HwiProxy_enableInterrupt__E                          
+8000d1a0  ti_sysbios_hal_Hwi_HwiProxy_getStackInfo__E                             
+8000fe60  ti_sysbios_hal_Hwi_HwiProxy_startup__E                                  
+8000fe80  ti_sysbios_hal_Hwi_HwiProxy_switchFromBootStack__E                      
+80016930  ti_sysbios_hal_Hwi_Module__id__C                                        
+800100e0  ti_sysbios_hal_Hwi_Module_startup__E                                    
+80018520  ti_sysbios_hal_Hwi_Object__table__V                                     
+8000db00  ti_sysbios_hal_Hwi_checkStack                                           
+8000fe00  ti_sysbios_hal_Hwi_clearInterrupt__E                                    
+8000f040  ti_sysbios_hal_Hwi_disableInterrupt__E                                  
+8000f080  ti_sysbios_hal_Hwi_enableInterrupt__E                                   
+8000d1a0  ti_sysbios_hal_Hwi_getStackInfo__E                                      
+8000db80  ti_sysbios_hal_Hwi_initStack                                            
+8000fe60  ti_sysbios_hal_Hwi_startup__E                                           
+8000fe80  ti_sysbios_hal_Hwi_switchFromBootStack__E                               
+80016788  ti_sysbios_heaps_HeapMem_A_align__C                                     
+8001678c  ti_sysbios_heaps_HeapMem_A_heapSize__C                                  
+80016790  ti_sysbios_heaps_HeapMem_A_invalidFree__C                               
+80016794  ti_sysbios_heaps_HeapMem_A_zeroBlock__C                                 
+80016798  ti_sysbios_heaps_HeapMem_E_memory__C                                    
+8000f240  ti_sysbios_heaps_HeapMem_Handle__label__S                               
+80010540  ti_sysbios_heaps_HeapMem_Instance_State_0_buf__A                        
+800056a0  ti_sysbios_heaps_HeapMem_Instance_init__E                               
+8000f180  ti_sysbios_heaps_HeapMem_Module_GateProxy_Handle__label__S              
+80010100  ti_sysbios_heaps_HeapMem_Module_GateProxy_enter__E                      
+80010120  ti_sysbios_heaps_HeapMem_Module_GateProxy_leave__E                      
+800100c0  ti_sysbios_heaps_HeapMem_Module_GateProxy_query__E                      
+80016490  ti_sysbios_heaps_HeapMem_Module__FXNS__C                                
+8001679c  ti_sysbios_heaps_HeapMem_Module__diagsEnabled__C                        
+800167a0  ti_sysbios_heaps_HeapMem_Module__diagsIncluded__C                       
+800167a4  ti_sysbios_heaps_HeapMem_Module__diagsMask__C                           
+800167a8  ti_sysbios_heaps_HeapMem_Module__gateObj__C                             
+80016932  ti_sysbios_heaps_HeapMem_Module__id__C                                  
+80018560  ti_sysbios_heaps_HeapMem_Module__root__V                                
+800165c8  ti_sysbios_heaps_HeapMem_Object__DESC__C                                
+80016500  ti_sysbios_heaps_HeapMem_Object__PARAMS__C                              
+800167ac  ti_sysbios_heaps_HeapMem_Object__count__C                               
+8000dc00  ti_sysbios_heaps_HeapMem_Object__create__S                              
+8000f280  ti_sysbios_heaps_HeapMem_Object__delete__S                              
+8000f2c0  ti_sysbios_heaps_HeapMem_Object__get__S                                 
+800184f0  ti_sysbios_heaps_HeapMem_Object__table__V                               
+800035c0  ti_sysbios_heaps_HeapMem_allocUnprotected__E                            
+8000bda0  ti_sysbios_heaps_HeapMem_alloc__E                                       
+80003be0  ti_sysbios_heaps_HeapMem_freeUnprotected__E                             
+8000e8c0  ti_sysbios_heaps_HeapMem_free__E                                        
+8000c2a0  ti_sysbios_heaps_HeapMem_getStats__E                                    
+8000dc80  ti_sysbios_heaps_HeapMem_init__I                                        
+80010140  ti_sysbios_heaps_HeapMem_isBlocking__E                                  
+800167b0  ti_sysbios_heaps_HeapMem_reqAlign__C                                    
+800167b4  ti_sysbios_knl_Clock_LM_begin__C                                        
+800167b8  ti_sysbios_knl_Clock_LM_tick__C                                         
+800167bc  ti_sysbios_knl_Clock_LW_delayed__C                                      
+800167c0  ti_sysbios_knl_Clock_Module_State_clockQ__O                             
+800167c4  ti_sysbios_knl_Clock_Module__diagsEnabled__C                            
+800167c8  ti_sysbios_knl_Clock_Module__diagsIncluded__C                           
+800167cc  ti_sysbios_knl_Clock_Module__diagsMask__C                               
+80016934  ti_sysbios_knl_Clock_Module__id__C                                      
+80016936  ti_sysbios_knl_Clock_Module__loggerDefined__C                           
+800167d0  ti_sysbios_knl_Clock_Module__loggerFxn1__C                              
+800167d4  ti_sysbios_knl_Clock_Module__loggerFxn2__C                              
+800167d8  ti_sysbios_knl_Clock_Module__loggerObj__C                               
+80018420  ti_sysbios_knl_Clock_Module__state__V                                   
+8000e920  ti_sysbios_knl_Clock_Module_startup__E                                  
+80018470  ti_sysbios_knl_Clock_Object__table__V                                   
+800102c0  ti_sysbios_knl_Clock_TimerProxy_Module__startupDone__S                  
+80010160  ti_sysbios_knl_Clock_TimerProxy_getMaxTicks__E                          
+80007a80  ti_sysbios_knl_Clock_TimerProxy_startup__E                              
+8000dd00  ti_sysbios_knl_Clock_doTick__I                                          
+8000c360  ti_sysbios_knl_Clock_logTick__E                                         
+8000afa0  ti_sysbios_knl_Clock_start__E                                           
+80005980  ti_sysbios_knl_Clock_workFunc__E                                        
+800167e0  ti_sysbios_knl_Idle_funcList__A                                         
+800166f8  ti_sysbios_knl_Idle_funcList__C                                         
+80010180  ti_sysbios_knl_Idle_loop__E                                             
+8000dd80  ti_sysbios_knl_Idle_run__E                                              
+800101a0  ti_sysbios_knl_Queue_Instance_init__E                                   
+80018568  ti_sysbios_knl_Queue_Module__root__V                                    
+800165e8  ti_sysbios_knl_Queue_Object__DESC__C                                    
+800166ac  ti_sysbios_knl_Queue_Object__PARAMS__C                                  
+800101c0  ti_sysbios_knl_Queue_Object__get__S                                     
+8000e980  ti_sysbios_knl_Queue_construct                                          
+800101e0  ti_sysbios_knl_Queue_destruct                                           
+80010200  ti_sysbios_knl_Queue_empty__E                                           
+800167dc  ti_sysbios_knl_Semaphore_A_badContext__C                                
+800167e4  ti_sysbios_knl_Semaphore_A_noEvents__C                                  
+800167e8  ti_sysbios_knl_Semaphore_A_overflow__C                                  
+800167ec  ti_sysbios_knl_Semaphore_A_pendTaskDisabled__C                          
+800167f0  ti_sysbios_knl_Semaphore_Instance_State_pendQ__O                        
+80010220  ti_sysbios_knl_Semaphore_Instance_finalize__E                           
+8000a620  ti_sysbios_knl_Semaphore_Instance_init__E                               
+800167f4  ti_sysbios_knl_Semaphore_LM_pend__C                                     
+800167f8  ti_sysbios_knl_Semaphore_LM_post__C                                     
+800167fc  ti_sysbios_knl_Semaphore_Module__diagsEnabled__C                        
+80016800  ti_sysbios_knl_Semaphore_Module__diagsIncluded__C                       
+80016804  ti_sysbios_knl_Semaphore_Module__diagsMask__C                           
+80016938  ti_sysbios_knl_Semaphore_Module__id__C                                  
+8001693a  ti_sysbios_knl_Semaphore_Module__loggerDefined__C                       
+80016808  ti_sysbios_knl_Semaphore_Module__loggerFxn2__C                          
+8001680c  ti_sysbios_knl_Semaphore_Module__loggerFxn4__C                          
+80016810  ti_sysbios_knl_Semaphore_Module__loggerObj__C                           
+80018570  ti_sysbios_knl_Semaphore_Module__root__V                                
+80016608  ti_sysbios_knl_Semaphore_Object__DESC__C                                
+80016524  ti_sysbios_knl_Semaphore_Object__PARAMS__C                              
+80010240  ti_sysbios_knl_Semaphore_Params__init__S                                
+8000e9e0  ti_sysbios_knl_Semaphore_construct                                      
+8000f300  ti_sysbios_knl_Semaphore_destruct                                       
+8000de00  ti_sysbios_knl_Semaphore_pendTimeout__I                                 
+80001fa0  ti_sysbios_knl_Semaphore_pend__E                                        
+80004d40  ti_sysbios_knl_Semaphore_post__E                                        
+80016814  ti_sysbios_knl_Swi_LD_end__C                                            
+80016818  ti_sysbios_knl_Swi_LM_begin__C                                          
+8001681c  ti_sysbios_knl_Swi_LM_post__C                                           
+80018048  ti_sysbios_knl_Swi_Module_State_0_readyQ__A                             
+80016820  ti_sysbios_knl_Swi_Module__diagsEnabled__C                              
+80016824  ti_sysbios_knl_Swi_Module__diagsIncluded__C                             
+80016828  ti_sysbios_knl_Swi_Module__diagsMask__C                                 
+8001693c  ti_sysbios_knl_Swi_Module__id__C                                        
+8001693e  ti_sysbios_knl_Swi_Module__loggerDefined__C                             
+8001682c  ti_sysbios_knl_Swi_Module__loggerFxn1__C                                
+80016830  ti_sysbios_knl_Swi_Module__loggerFxn4__C                                
+80016834  ti_sysbios_knl_Swi_Module__loggerObj__C                                 
+800184d0  ti_sysbios_knl_Swi_Module__state__V                                     
+8000ea40  ti_sysbios_knl_Swi_Module_startup__E                                    
+80016838  ti_sysbios_knl_Swi_Object__count__C                                     
+8000f340  ti_sysbios_knl_Swi_Object__get__S                                       
+800183f0  ti_sysbios_knl_Swi_Object__table__V                                     
+80010260  ti_sysbios_knl_Swi_disable__E                                           
+80009d00  ti_sysbios_knl_Swi_post__E                                              
+8000b0c0  ti_sysbios_knl_Swi_restoreHwi__E                                        
+8000be80  ti_sysbios_knl_Swi_runLoop__I                                           
+800073e0  ti_sysbios_knl_Swi_run__I                                               
+8000c420  ti_sysbios_knl_Swi_schedule__I                                          
+8000bf60  ti_sysbios_knl_Swi_startup__E                                           
+8001683c  ti_sysbios_knl_Task_E_spOutOfBounds__C                                  
+80016840  ti_sysbios_knl_Task_E_stackOverflow__C                                  
+80011540  ti_sysbios_knl_Task_Instance_State_0_stack__A                           
+80011d40  ti_sysbios_knl_Task_Instance_State_1_stack__A                           
+80016844  ti_sysbios_knl_Task_LD_block__C                                         
+80016848  ti_sysbios_knl_Task_LD_exit__C                                          
+8001684c  ti_sysbios_knl_Task_LD_ready__C                                         
+80016850  ti_sysbios_knl_Task_LM_switch__C                                        
+80018598  ti_sysbios_knl_Task_Module_State_0_idleTask__A                          
+800180c8  ti_sysbios_knl_Task_Module_State_0_readyQ__A                            
+80016854  ti_sysbios_knl_Task_Module_State_inactiveQ__O                           
+80016858  ti_sysbios_knl_Task_Module__diagsEnabled__C                             
+8001685c  ti_sysbios_knl_Task_Module__diagsIncluded__C                            
+80016860  ti_sysbios_knl_Task_Module__diagsMask__C                                
+80016940  ti_sysbios_knl_Task_Module__id__C                                       
+80016942  ti_sysbios_knl_Task_Module__loggerDefined__C                            
+80016864  ti_sysbios_knl_Task_Module__loggerFxn2__C                               
+80016868  ti_sysbios_knl_Task_Module__loggerFxn4__C                               
+8001686c  ti_sysbios_knl_Task_Module__loggerObj__C                                
+80018298  ti_sysbios_knl_Task_Module__state__V                                    
+800053a0  ti_sysbios_knl_Task_Module_startup__E                                   
+80016870  ti_sysbios_knl_Task_Object__count__C                                    
+8000f380  ti_sysbios_knl_Task_Object__get__S                                      
+80017ee8  ti_sysbios_knl_Task_Object__table__V                                    
+8000fd80  ti_sysbios_knl_Task_SupportProxy_Module__startupDone__S                 
+8000fda0  ti_sysbios_knl_Task_SupportProxy_checkStack__E                          
+8000e740  ti_sysbios_knl_Task_SupportProxy_start__E                               
+8000d800  ti_sysbios_knl_Task_SupportProxy_swap__E                                
+80016874  ti_sysbios_knl_Task_allBlockedFunc__C                                   
+8000c4e0  ti_sysbios_knl_Task_allBlockedFunction__I                               
+8000a760  ti_sysbios_knl_Task_blockI__E                                           
+80008f40  ti_sysbios_knl_Task_checkStacks__E                                      
+80010280  ti_sysbios_knl_Task_disable__E                                          
+8000eaa0  ti_sysbios_knl_Task_enter__I                                            
+80008680  ti_sysbios_knl_Task_exit__E                                             
+80016878  ti_sysbios_knl_Task_numConstructedTasks__C                              
+8000de80  ti_sysbios_knl_Task_restore__E                                          
+80008a40  ti_sysbios_knl_Task_schedule__I                                         
+80009a00  ti_sysbios_knl_Task_startCore__E                                        
+800102a0  ti_sysbios_knl_Task_startup__E                                          
+8000b700  ti_sysbios_knl_Task_unblockI__E                                         
+8001687c  ti_sysbios_timers_dmtimer_Timer_E_cannotSupport__C                      
+80016880  ti_sysbios_timers_dmtimer_Timer_E_freqMismatch__C                       
+80017e28  ti_sysbios_timers_dmtimer_Timer_Module_State_0_device__A                
+80018320  ti_sysbios_timers_dmtimer_Timer_Module_State_0_handles__A               
+80018148  ti_sysbios_timers_dmtimer_Timer_Module_State_0_intFreqs__A              
+80016884  ti_sysbios_timers_dmtimer_Timer_Module__diagsEnabled__C                 
+80016888  ti_sysbios_timers_dmtimer_Timer_Module__diagsIncluded__C                
+8001688c  ti_sysbios_timers_dmtimer_Timer_Module__diagsMask__C                    
+80016944  ti_sysbios_timers_dmtimer_Timer_Module__id__C                           
+800102c0  ti_sysbios_timers_dmtimer_Timer_Module__startupDone__F                  
+800102c0  ti_sysbios_timers_dmtimer_Timer_Module__startupDone__S                  
+80018508  ti_sysbios_timers_dmtimer_Timer_Module__state__V                        
+80009e60  ti_sysbios_timers_dmtimer_Timer_Module_startup__E                       
+80018238  ti_sysbios_timers_dmtimer_Timer_Object__table__V                        
+8000ffc0  ti_sysbios_timers_dmtimer_Timer_TimerSupportProxy_Module__startupDone__S
+80010000  ti_sysbios_timers_dmtimer_Timer_TimerSupportProxy_enable__E             
+800045e0  ti_sysbios_timers_dmtimer_Timer_checkFreq__I                            
+80016946  ti_sysbios_timers_dmtimer_Timer_checkFrequency__C                       
+800049c0  ti_sysbios_timers_dmtimer_Timer_deviceConfig__I                         
+800102e0  ti_sysbios_timers_dmtimer_Timer_getMaxTicks__E                          
+8000b1e0  ti_sysbios_timers_dmtimer_Timer_initDevice__I                           
+80016890  ti_sysbios_timers_dmtimer_Timer_numTimerDevices__C                      
+80005ee0  ti_sysbios_timers_dmtimer_Timer_setPeriodMicroSecs__E                   
+80009b80  ti_sysbios_timers_dmtimer_Timer_start__E                                
+80016948  ti_sysbios_timers_dmtimer_Timer_startupNeeded__C                        
+80007a80  ti_sysbios_timers_dmtimer_Timer_startup__E                              
+8000c5a0  ti_sysbios_timers_dmtimer_Timer_stop__E                                 
+8000f3c0  ti_sysbios_timers_dmtimer_Timer_stub__E                                 
+00000001  xdc_rov_runtime_Mon__checksum                                           
+00000001  xdc_rov_runtime_Mon__write                                              
+80016894  xdc_runtime_Assert_E_assertFailed__C                                    
+8000c720  xdc_runtime_Assert_raise__I                                             
+80016898  xdc_runtime_Core_A_initializedParams__C                                 
+8001689c  xdc_runtime_Core_Module__diagsEnabled__C                                
+800168a0  xdc_runtime_Core_Module__diagsIncluded__C                               
+800168a4  xdc_runtime_Core_Module__diagsMask__C                                   
+8001694a  xdc_runtime_Core_Module__id__C                                          
+8000df00  xdc_runtime_Core_assignLabel__I                                         
+8000d240  xdc_runtime_Core_assignParams__I                                        
+800090e0  xdc_runtime_Core_constructObject__I                                     
+80007620  xdc_runtime_Core_createObject__I                                        
+8000a8a0  xdc_runtime_Core_deleteObject__I                                        
+800168a8  xdc_runtime_Error_E_memory__C                                           
+80018490  xdc_runtime_Error_IgnoreBlock                                           
+800168ac  xdc_runtime_Error_Module__diagsEnabled__C                               
+800168b0  xdc_runtime_Error_Module__diagsIncluded__C                              
+800168b4  xdc_runtime_Error_Module__diagsMask__C                                  
+8001694c  xdc_runtime_Error_Module__loggerDefined__C                              
+800168b8  xdc_runtime_Error_Module__loggerFxn8__C                                 
+800168bc  xdc_runtime_Error_Module__loggerObj__C                                  
+80018594  xdc_runtime_Error_Module__state__V                                      
+8000f400  xdc_runtime_Error_check__E                                              
+80010300  xdc_runtime_Error_getSite__E                                            
+8000f440  xdc_runtime_Error_init__E                                               
+8001694e  xdc_runtime_Error_maxDepth__C                                           
+80007ca0  xdc_runtime_Error_policyDefault__E                                      
+800168c0  xdc_runtime_Error_policyFxn__C                                          
+800168c4  xdc_runtime_Error_policy__C                                             
+8000b800  xdc_runtime_Error_print__E                                              
+800168c8  xdc_runtime_Error_raiseHook__C                                          
+80010320  xdc_runtime_Error_raiseX__E                                             
+8000c7e0  xdc_runtime_Error_setX__E                                               
+80010340  xdc_runtime_Gate_enterSystem__E                                         
+80010360  xdc_runtime_Gate_leaveSystem__E                                         
+800168cc  xdc_runtime_IGateProvider_Interface__BASE__C                            
+800168d0  xdc_runtime_IHeap_Interface__BASE__C                                    
+800168d4  xdc_runtime_IModule_Interface__BASE__C                                  
+800168d8  xdc_runtime_Log_L_error__C                                              
+8000f100  xdc_runtime_Main_Module_GateProxy_Handle__label__S                      
+80010080  xdc_runtime_Main_Module_GateProxy_query__E                              
+80016950  xdc_runtime_Main_Module__id__C                                          
+8000f240  xdc_runtime_Memory_HeapProxy_Handle__label__S                           
+80010380  xdc_runtime_Memory_HeapProxy_alloc__E                                   
+800103a0  xdc_runtime_Memory_HeapProxy_free__E                                    
+80016952  xdc_runtime_Memory_Module__id__C                                        
+8001851c  xdc_runtime_Memory_Module__state__V                                     
+8000b900  xdc_runtime_Memory_alloc__E                                             
+800103c0  xdc_runtime_Memory_calloc__E                                            
+800168dc  xdc_runtime_Memory_defaultHeapInstance__C                               
+800103e0  xdc_runtime_Memory_free__E                                              
+80010400  xdc_runtime_Memory_getMaxDefaultTypeAlign__E                            
+8000eb00  xdc_runtime_Memory_valloc__E                                            
+80018578  xdc_runtime_Registry_Module__state__V                                   
+8000f480  xdc_runtime_Registry_findById__E                                        
+80018580  xdc_runtime_Startup_Module__state__V                                    
+00000001  xdc_runtime_Startup__EXECFXN__C                                         
+00000001  xdc_runtime_Startup__RESETFXN__C                                        
+800168e0  xdc_runtime_Startup_execImpl__C                                         
+8000ba00  xdc_runtime_Startup_exec__E                                             
+80010420  xdc_runtime_Startup_exec__I                                             
+80016700  xdc_runtime_Startup_firstFxns__A                                        
+80016708  xdc_runtime_Startup_firstFxns__C                                        
+80016710  xdc_runtime_Startup_lastFxns__C                                         
+800168e4  xdc_runtime_Startup_maxPasses__C                                        
+8000ae80  xdc_runtime_Startup_reset__I                                            
+80010440  xdc_runtime_Startup_rtsDone__E                                          
+80016648  xdc_runtime_Startup_sfxnRts__A                                          
+800168e8  xdc_runtime_Startup_sfxnRts__C                                          
+800163d8  xdc_runtime_Startup_sfxnTab__A                                          
+800168ec  xdc_runtime_Startup_sfxnTab__C                                          
+80006620  xdc_runtime_Startup_startMods__I                                        
+80013580  xdc_runtime_SysMin_Module_State_0_outbuf__A                             
+8001853c  xdc_runtime_SysMin_Module__state__V                                     
+8000f4c0  xdc_runtime_SysMin_Module_startup__E                                    
+8000c8a0  xdc_runtime_SysMin_abort__E                                             
+800168f0  xdc_runtime_SysMin_bufSize__C                                           
+8000f500  xdc_runtime_SysMin_exit__E                                              
+80016954  xdc_runtime_SysMin_flushAtExit__C                                       
+8000c960  xdc_runtime_SysMin_flush__E                                             
+800168f4  xdc_runtime_SysMin_outputFunc__C                                        
+8000df80  xdc_runtime_SysMin_output__I                                            
+8000d2e0  xdc_runtime_SysMin_putch__E                                             
+80010460  xdc_runtime_SysMin_ready__E                                             
+8000f100  xdc_runtime_System_Module_GateProxy_Handle__label__S                    
+80010480  xdc_runtime_System_Module_GateProxy_enter__E                            
+800104a0  xdc_runtime_System_Module_GateProxy_leave__E                            
+80010080  xdc_runtime_System_Module_GateProxy_query__E                            
+800184b0  xdc_runtime_System_Module_State_0_atexitHandlers__A                     
+800168f8  xdc_runtime_System_Module__gateObj__C                                   
+80018588  xdc_runtime_System_Module__state__V                                     
+800104c0  xdc_runtime_System_Module_startup__E                                    
+8000c8a0  xdc_runtime_System_SupportProxy_abort__E                                
+8000f500  xdc_runtime_System_SupportProxy_exit__E                                 
+8000c960  xdc_runtime_System_SupportProxy_flush__E                                
+8000d2e0  xdc_runtime_System_SupportProxy_putch__E                                
+80010460  xdc_runtime_System_SupportProxy_ready__E                                
+800168fc  xdc_runtime_System_abortFxn__C                                          
+8000fc40  xdc_runtime_System_abortStd__E                                          
+8000f540  xdc_runtime_System_abort__E                                             
+8000f580  xdc_runtime_System_aprintf__E                                           
+8000e080  xdc_runtime_System_aprintf_va__E                                        
+8000e080  xdc_runtime_System_aprintf_va__F                                        
+8000e000  xdc_runtime_System_atexit__E                                            
+8000e080  xdc_runtime_System_avprintf__E                                          
+80001700  xdc_runtime_System_doPrint__I                                           
+80016900  xdc_runtime_System_exitFxn__C                                           
+8000bbe0  xdc_runtime_System_exitStd__E                                           
+8000f5c0  xdc_runtime_System_exit__E                                              
+80016904  xdc_runtime_System_extendFxn__C                                         
+8000c960  xdc_runtime_System_flush__E                                             
+8000d380  xdc_runtime_System_formatNum__I                                         
+80016908  xdc_runtime_System_maxAtexitHandlers__C                                 
+80006880  xdc_runtime_System_printfExtend__I                                      
+8000f600  xdc_runtime_System_printf__E                                            
+8000e180  xdc_runtime_System_printf_va__E                                         
+8000e180  xdc_runtime_System_printf_va__F                                         
+8000e100  xdc_runtime_System_processAtExit__E                                     
+8000d420  xdc_runtime_System_putchar__I                                           
+800104e0  xdc_runtime_System_snprintf_va__E                                       
+800104e0  xdc_runtime_System_snprintf_va__F                                       
+8000e180  xdc_runtime_System_vprintf__E                                           
+800104e0  xdc_runtime_System_vsnprintf__E                                         
+80016956  xdc_runtime_Text_charCnt__C                                             
+80013b08  xdc_runtime_Text_charTab__A                                             
+8001690c  xdc_runtime_Text_charTab__C                                             
+8000eb60  xdc_runtime_Text_cordText__E                                            
+80016958  xdc_runtime_Text_isLoaded__C                                            
+80016910  xdc_runtime_Text_nameEmpty__C                                           
+80016914  xdc_runtime_Text_nameStatic__C                                          
+80016918  xdc_runtime_Text_nameUnknown__C                                         
+800161b8  xdc_runtime_Text_nodeTab__A                                             
+8001691c  xdc_runtime_Text_nodeTab__C                                             
+8000d4c0  xdc_runtime_Text_printVisFxn__I                                         
+8000a9e0  xdc_runtime_Text_putLab__E                                              
+80009fc0  xdc_runtime_Text_putMod__E                                              
+80008860  xdc_runtime_Text_putSite__E                                             
+8001695a  xdc_runtime_Text_registryModsLastId__C                                  
+80010500  xdc_runtime_Text_ropeText__E                                            
+8001695c  xdc_runtime_Text_unnamedModsLastId__C                                   
+8000c040  xdc_runtime_Text_visitRope2__I                                          
+80016920  xdc_runtime_Text_visitRopeFxn__C                                        
+80010520  xdc_runtime_Text_visitRope__I                                           
+8000d560  xdc_runtime_Text_xprintf__I                                             
+8000fec0  xdc_runtime_Timestamp_SupportProxy_Module__startupDone__S               
+8000ff00  xdc_runtime_Timestamp_SupportProxy_get32__E                             
+8000fce0  xdc_runtime_Timestamp_SupportProxy_getFreq__E                           
+8000ff00  xdc_runtime_Timestamp_get32__E                                          
+8000fce0  xdc_runtime_Timestamp_getFreq__E                                        
+800016a4  zegar_cykl                                                              
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                                                                    
+-------   ----                                                                    
+00000000  _argsize                                                                
+00000000  ti_sysbios_family_c66_Cache_l2Size                                      
+00000001  xdc_rov_runtime_Mon__checksum                                           
+00000001  xdc_rov_runtime_Mon__write                                              
+00000001  xdc_runtime_Startup__EXECFXN__C                                         
+00000001  xdc_runtime_Startup__RESETFXN__C                                        
+00001000  __TI_STACK_SIZE                                                         
+00008000  ti_sysbios_family_c66_Cache_l1dSize                                     
+00008000  ti_sysbios_family_c66_Cache_l1pSize                                     
+80000000  __ASM__                                                                 
+80000048  __ISA__                                                                 
+80000060  __PLAT__                                                                
+80000088  __TARG__                                                                
+800000b0  __TRDR__                                                                
+80000c70  Turn_on_mcasp1                                                          
+80000cc0  Init_mcasp1_rcv                                                         
+80000ea0  Init_mcasp1_xmt                                                         
+80001198  Init_interrupt_mcasp1_rcv                                               
+800011ec  Init_interrupt_mcasp1_xmt                                               
+80001240  Startup_mcasp1_rcv                                                      
+80001334  Startup_mcasp1_xmt                                                      
+8000168c  main                                                                    
+800016a4  zegar_cykl                                                              
+800016ac  przerwanie_rcv                                                          
+800016c8  pierwszy_task                                                           
+80001700  xdc_runtime_System_doPrint__I                                           
+80001fa0  ti_sysbios_knl_Semaphore_pend__E                                        
+80002740  ti_sysbios_family_c64p_Exception_handler__I                             
+800035c0  ti_sysbios_heaps_HeapMem_allocUnprotected__E                            
+80003be0  ti_sysbios_heaps_HeapMem_freeUnprotected__E                             
+800045e0  ti_sysbios_timers_dmtimer_Timer_checkFreq__I                            
+800049c0  ti_sysbios_timers_dmtimer_Timer_deviceConfig__I                         
+80004d40  ti_sysbios_knl_Semaphore_post__E                                        
+800053a0  ti_sysbios_knl_Task_Module_startup__E                                   
+800056a0  ti_sysbios_heaps_HeapMem_Instance_init__E                               
+80005980  ti_sysbios_knl_Clock_workFunc__E                                        
+80005ee0  ti_sysbios_timers_dmtimer_Timer_setPeriodMicroSecs__E                   
+800063c0  ti_sysbios_family_c64p_Hwi_dispatchCore__I                              
+80006620  xdc_runtime_Startup_startMods__I                                        
+80006880  xdc_runtime_System_printfExtend__I                                      
+80006ae0  HwiP_create                                                             
+80006d20  __c6xabi_divull                                                         
+80006f60  ti_sysbios_family_c64p_EventCombiner_dispatch__E                        
+800071a0  ti_sysbios_family_c64p_Exception_internalHandler__I                     
+800073e0  ti_sysbios_knl_Swi_run__I                                               
+80007620  xdc_runtime_Core_createObject__I                                        
+80007860  ti_sysbios_family_c64p_Hwi_reconfig__E                                  
+80007a80  ti_sysbios_knl_Clock_TimerProxy_startup__E                              
+80007a80  ti_sysbios_timers_dmtimer_Timer_startup__E                              
+80007ca0  xdc_runtime_Error_policyDefault__E                                      
+80007ec0  SemaphoreP_create                                                       
+800080c0  ti_sysbios_family_c64p_Hwi_dispatchAlways                               
+800082c0  ti_sysbios_family_c64p_EventCombiner_dispatchPlug__E                    
+800084a0  ti_sysbios_gates_GateMutex_enter__E                                     
+80008680  ti_sysbios_knl_Task_exit__E                                             
+80008860  xdc_runtime_Text_putSite__E                                             
+80008a40  ti_sysbios_knl_Task_schedule__I                                         
+80008c00  ti_sysbios_family_c66_Cache_block__I                                    
+80008da0  ti_sysbios_family_c66_Cache_getL2InitSize__I                            
+80008f40  ti_sysbios_knl_Task_checkStacks__E                                      
+800090e0  xdc_runtime_Core_constructObject__I                                     
+80009280  Osal_RegisterInterrupt                                                  
+80009400  _auto_init_elf                                                          
+80009580  ti_sysbios_family_c64p_Exception_dispatch__E                            
+80009700  ti_sysbios_family_c64p_EventCombiner_disableEvent__E                    
+80009880  ti_sysbios_family_c64p_EventCombiner_enableEvent__E                     
+80009a00  ti_sysbios_knl_Task_startCore__E                                        
+80009b80  ti_sysbios_timers_dmtimer_Timer_start__E                                
+80009d00  ti_sysbios_knl_Swi_post__E                                              
+80009e60  ti_sysbios_timers_dmtimer_Timer_Module_startup__E                       
+80009fc0  xdc_runtime_Text_putMod__E                                              
+8000a120  EventCombinerP_SingleRegisterInt                                        
+8000a260  ti_sysbios_family_c64p_Hwi_Module_startup__E                            
+8000a3a0  ti_sysbios_family_c66_Cache_getL1DInitSize__I                           
+8000a4e0  ti_sysbios_family_c66_Cache_getL1PInitSize__I                           
+8000a620  ti_sysbios_knl_Semaphore_Instance_init__E                               
+8000a760  ti_sysbios_knl_Task_blockI__E                                           
+8000a8a0  xdc_runtime_Core_deleteObject__I                                        
+8000a9e0  xdc_runtime_Text_putLab__E                                              
+8000ad60  ti_sysbios_family_c64p_Hwi_Instance_init__E                             
+8000ae80  ti_sysbios_family_c66_Cache_startup__I                                  
+8000ae80  xdc_runtime_Startup_reset__I                                            
+8000afa0  ti_sysbios_knl_Clock_start__E                                           
+8000b0c0  ti_sysbios_knl_Swi_restoreHwi__E                                        
+8000b1e0  ti_sysbios_timers_dmtimer_Timer_initDevice__I                           
+8000b500  copy_in                                                                 
+8000b600  ti_sysbios_family_c64p_Hwi_Instance_finalize__E                         
+8000b700  ti_sysbios_knl_Task_unblockI__E                                         
+8000b800  xdc_runtime_Error_print__E                                              
+8000b900  xdc_runtime_Memory_alloc__E                                             
+8000ba00  xdc_runtime_Startup_exec__E                                             
+8000bb00  HOSTwrite                                                               
+8000bbe0  exit                                                                    
+8000bbe0  xdc_runtime_System_exitStd__E                                           
+8000bcc0  memset                                                                  
+8000bda0  ti_sysbios_heaps_HeapMem_alloc__E                                       
+8000be80  ti_sysbios_knl_Swi_runLoop__I                                           
+8000bf60  ti_sysbios_knl_Swi_startup__E                                           
+8000c040  xdc_runtime_Text_visitRope2__I                                          
+8000c120  I2CControllerInitExpClk                                                 
+8000c1e0  __c6xabi_divu                                                           
+8000c1e0  __divu                                                                  
+8000c2a0  ti_sysbios_heaps_HeapMem_getStats__E                                    
+8000c360  ti_sysbios_knl_Clock_logTick__E                                         
+8000c420  ti_sysbios_knl_Swi_schedule__I                                          
+8000c4e0  ti_sysbios_knl_Task_allBlockedFunction__I                               
+8000c5a0  ti_sysbios_timers_dmtimer_Timer_stop__E                                 
+8000c660  __TI_tls_init                                                           
+8000c720  xdc_runtime_Assert_raise__I                                             
+8000c7e0  xdc_runtime_Error_setX__E                                               
+8000c8a0  xdc_runtime_SysMin_abort__E                                             
+8000c8a0  xdc_runtime_System_SupportProxy_abort__E                                
+8000c960  xdc_runtime_SysMin_flush__E                                             
+8000c960  xdc_runtime_System_SupportProxy_flush__E                                
+8000c960  xdc_runtime_System_flush__E                                             
+8000ca20  HwiP_delete                                                             
+8000cac0  I2C_init                                                                
+8000cb60  Osal_DeleteInterrupt                                                    
+8000cc00  SemaphoreP_delete                                                       
+8000cca0  __c6xabi_remu                                                           
+8000cca0  __remu                                                                  
+8000cd40  _c_int00                                                                
+8000cde0  ti_sysbios_family_c64p_Hwi_plug__E                                      
+8000ce80  memcpy                                                                  
+8000cf20  ti_sysbios_family_c64p_Exception_Module_startup__E                      
+8000cfc0  ti_sysbios_family_c64p_Hwi_construct                                    
+8000d060  ti_sysbios_family_c64p_Hwi_dispatchC__I                                 
+8000d100  ti_sysbios_family_c64p_Hwi_eventMap__E                                  
+8000d1a0  ti_sysbios_family_c64p_Hwi_getStackInfo__E                              
+8000d1a0  ti_sysbios_hal_Hwi_HwiProxy_getStackInfo__E                             
+8000d1a0  ti_sysbios_hal_Hwi_getStackInfo__E                                      
+8000d240  xdc_runtime_Core_assignParams__I                                        
+8000d2e0  xdc_runtime_SysMin_putch__E                                             
+8000d2e0  xdc_runtime_System_SupportProxy_putch__E                                
+8000d380  xdc_runtime_System_formatNum__I                                         
+8000d420  xdc_runtime_System_putchar__I                                           
+8000d4c0  xdc_runtime_Text_printVisFxn__I                                         
+8000d560  xdc_runtime_Text_xprintf__I                                             
+8000d600  EventCombinerP_GroupRegisterInt                                         
+8000d680  EventCombinerP_getHwi                                                   
+8000d700  __TI_readmsg                                                            
+8000d780  __c6xabi_llshl                                                          
+8000d800  ti_sysbios_family_c62_TaskSupport_swap__E                               
+8000d800  ti_sysbios_knl_Task_SupportProxy_swap__E                                
+8000d880  ti_sysbios_BIOS_atExitFunc__I                                           
+8000d900  ti_sysbios_BIOS_registerRTSLock__I                                      
+8000d980  ti_sysbios_family_c66_Cache_invL1pAll__E                                
+8000da00  ti_sysbios_gates_GateHwi_Object__create__S                              
+8000da80  ti_sysbios_gates_GateMutex_Object__create__S                            
+8000db00  ti_sysbios_hal_Hwi_checkStack                                           
+8000db80  ti_sysbios_hal_Hwi_initStack                                            
+8000dc00  ti_sysbios_heaps_HeapMem_Object__create__S                              
+8000dc80  ti_sysbios_heaps_HeapMem_init__I                                        
+8000dd00  ti_sysbios_knl_Clock_doTick__I                                          
+8000dd80  ti_sysbios_knl_Idle_run__E                                              
+8000de00  ti_sysbios_knl_Semaphore_pendTimeout__I                                 
+8000de80  ti_sysbios_knl_Task_restore__E                                          
+8000df00  xdc_runtime_Core_assignLabel__I                                         
+8000df80  xdc_runtime_SysMin_output__I                                            
+8000e000  xdc_runtime_System_atexit__E                                            
+8000e080  xdc_runtime_System_aprintf_va__E                                        
+8000e080  xdc_runtime_System_aprintf_va__F                                        
+8000e080  xdc_runtime_System_avprintf__E                                          
+8000e100  xdc_runtime_System_processAtExit__E                                     
+8000e180  xdc_runtime_System_printf_va__E                                         
+8000e180  xdc_runtime_System_printf_va__F                                         
+8000e180  xdc_runtime_System_vprintf__E                                           
+8000e200  I2CBufferStatus                                                         
+8000e260  I2C_transfer                                                            
+8000e320  Osal_getHwAttrs                                                         
+8000e380  SemaphoreP_Params_init                                                  
+8000e3e0  SemaphoreP_pend                                                         
+8000e440  __TI_writemsg                                                           
+8000e498  C$$IO$$                                                                 
+8000e4a0  __c6xabi_llshru                                                         
+8000e500  _subcull                                                                
+8000e560  ti_sysbios_family_c64p_Hwi_switchAndDispatch__I                         
+8000e5c0  ti_sysbios_family_xxx_Hwi_switchAndRunFunc                              
+8000e620  ti_sysbios_BIOS_errorRaiseHook__I                                       
+8000e680  ti_sysbios_BIOS_removeRTSLock__I                                        
+8000e6e0  ti_sysbios_BIOS_startFunc__I                                            
+8000e740  ti_sysbios_family_c62_TaskSupport_start__E                              
+8000e740  ti_sysbios_knl_Task_SupportProxy_start__E                               
+8000e7a0  ti_sysbios_family_c64p_EventCombiner_unused__E                          
+8000e800  ti_sysbios_family_c66_Cache_Module_startup__E                           
+8000e860  ti_sysbios_gates_GateMutex_Object__delete__S                            
+8000e8c0  ti_sysbios_heaps_HeapMem_free__E                                        
+8000e920  ti_sysbios_knl_Clock_Module_startup__E                                  
+8000e980  ti_sysbios_knl_Queue_construct                                          
+8000e9e0  ti_sysbios_knl_Semaphore_construct                                      
+8000ea40  ti_sysbios_knl_Swi_Module_startup__E                                    
+8000eaa0  ti_sysbios_knl_Task_enter__I                                            
+8000eb00  xdc_runtime_Memory_valloc__E                                            
+8000eb60  xdc_runtime_Text_cordText__E                                            
+8000ebc0  I2CControllerDisable                                                    
+8000ec00  I2CFIFOClear                                                            
+8000ec40  I2COwnAddressSet                                                        
+8000ec80  I2C_open                                                                
+8000ecc0  I2C_transactionInit                                                     
+8000ed00  Osal_DebugP_assert                                                      
+8000ed40  Osal_DisableInterrupt                                                   
+8000ed80  Osal_EnableInterrupt                                                    
+8000edc0  Osal_RegisterInterrupt_initParams                                       
+8000ee00  SemaphoreP_post                                                         
+8000ee00  SemaphoreP_postFromClock                                                
+8000ee00  SemaphoreP_postFromISR                                                  
+8000ee40  __c6xabi_strasgi_64plus                                                 
+8000ee40  __strasgi_64plus                                                        
+8000ee80  _args_main                                                              
+8000eec0  ti_sysbios_family_c62_TaskSupport_buildTaskStack                        
+8000ef00  ti_sysbios_BIOS_exitFunc__I                                             
+8000ef40  ti_sysbios_BIOS_rtsLock__I                                              
+8000ef80  ti_sysbios_BIOS_rtsUnlock__I                                            
+8000efc0  ti_sysbios_family_c64p_EventCombiner_Module_startup__E                  
+8000f000  ti_sysbios_family_c64p_Hwi_destruct                                     
+8000f040  ti_sysbios_family_c64p_Hwi_disableInterrupt__E                          
+8000f040  ti_sysbios_hal_Hwi_HwiProxy_disableInterrupt__E                         
+8000f040  ti_sysbios_hal_Hwi_disableInterrupt__E                                  
+8000f080  ti_sysbios_family_c64p_Hwi_enableInterrupt__E                           
+8000f080  ti_sysbios_hal_Hwi_HwiProxy_enableInterrupt__E                          
+8000f080  ti_sysbios_hal_Hwi_enableInterrupt__E                                   
+8000f0c0  ti_sysbios_family_c64p_Hwi_getEventId__E                                
+8000f100  ti_sysbios_gates_GateHwi_Handle__label__S                               
+8000f100  xdc_runtime_Main_Module_GateProxy_Handle__label__S                      
+8000f100  xdc_runtime_System_Module_GateProxy_Handle__label__S                    
+8000f140  ti_sysbios_gates_GateHwi_Object__delete__S                              
+8000f180  ti_sysbios_BIOS_RtsGateProxy_Handle__label__S                           
+8000f180  ti_sysbios_gates_GateMutex_Handle__label__S                             
+8000f180  ti_sysbios_heaps_HeapMem_Module_GateProxy_Handle__label__S              
+8000f1c0  ti_sysbios_gates_GateMutex_Instance_init__E                             
+8000f200  ti_sysbios_gates_GateMutex_leave__E                                     
+8000f240  ti_sysbios_heaps_HeapMem_Handle__label__S                               
+8000f240  xdc_runtime_Memory_HeapProxy_Handle__label__S                           
+8000f280  ti_sysbios_heaps_HeapMem_Object__delete__S                              
+8000f2c0  ti_sysbios_heaps_HeapMem_Object__get__S                                 
+8000f300  ti_sysbios_knl_Semaphore_destruct                                       
+8000f340  ti_sysbios_knl_Swi_Object__get__S                                       
+8000f380  ti_sysbios_knl_Task_Object__get__S                                      
+8000f3c0  ti_sysbios_timers_dmtimer_Timer_stub__E                                 
+8000f400  xdc_runtime_Error_check__E                                              
+8000f440  xdc_runtime_Error_init__E                                               
+8000f480  xdc_runtime_Registry_findById__E                                        
+8000f4c0  xdc_runtime_SysMin_Module_startup__E                                    
+8000f500  xdc_runtime_SysMin_exit__E                                              
+8000f500  xdc_runtime_System_SupportProxy_exit__E                                 
+8000f540  xdc_runtime_System_abort__E                                             
+8000f580  xdc_runtime_System_aprintf__E                                           
+8000f5c0  xdc_runtime_System_exit__E                                              
+8000f600  xdc_runtime_System_printf__E                                            
+8000f640  EventCombinerP_disableEvent                                             
+8000f660  EventCombinerP_dispatchPlug                                             
+8000f680  EventCombinerP_enableEvent                                              
+8000f6a0  HwiP_Params_init                                                        
+8000f6c0  HwiP_disable                                                            
+8000f6e0  HwiP_disableInterrupt                                                   
+8000f700  HwiP_enableInterrupt                                                    
+8000f720  HwiP_restore                                                            
+8000f740  I2CAutoIdleDisable                                                      
+8000f760  I2CConfig                                                               
+8000f780  I2CControllerBusBusy                                                    
+8000f7a0  I2CControllerControl                                                    
+8000f7c0  I2CControllerDataGet                                                    
+8000f7e0  I2CControllerDataPut                                                    
+8000f800  I2CControllerEnable                                                     
+8000f820  I2CControllerEnableFreeRun                                              
+8000f840  I2CControllerGetSysTest                                                 
+8000f860  I2CControllerIntClearEx                                                 
+8000f880  I2CControllerIntDisableEx                                               
+8000f8a0  I2CControllerIntEnableEx                                                
+8000f8c0  I2CControllerIntRawStatus                                               
+8000f8e0  I2CControllerIntRawStatusEx                                             
+8000f900  I2CControllerIntStatus                                                  
+8000f920  I2CControllerSetSysTest                                                 
+8000f940  I2CControllerStart                                                      
+8000f960  I2CControllerStop                                                       
+8000f980  I2CControllerTargetAddrSet                                              
+8000f9a0  I2CDataCountGet                                                         
+8000f9c0  I2CGetEnabledIntStatus                                                  
+8000f9e0  I2CSetDataCount                                                         
+8000fa00  I2CSoftReset                                                            
+8000fa20  I2CSyscInit                                                             
+8000fa40  I2CSystemStatusGet                                                      
+8000fa60  I2CTargetDataGet                                                        
+8000fa80  I2CTargetIntClearEx                                                     
+8000faa0  I2CTargetIntDisableEx                                                   
+8000fac0  I2CTargetIntEnableEx                                                    
+8000fae0  I2CTargetIntRawStatus                                                   
+8000fb00  I2C_Params_init                                                         
+8000fb20  I2C_close                                                               
+8000fb80  _nop                                                                    
+8000fba0  _register_lock                                                          
+8000fbc0  _register_synch_api                                                     
+8000fbe0  _register_unlock                                                        
+8000fc00  _system_post_cinit                                                      
+8000fc20  ti_sysbios_family_c62_TaskSupport_glue                                  
+8000fc40  C$$EXIT                                                                 
+8000fc40  abort                                                                   
+8000fc40  xdc_runtime_System_abortStd__E                                          
+8000fc60  __TI_decompress_none                                                    
+8000fc80  __TI_decompress_rle24                                                   
+8000fca0  ti_sysbios_BIOS_RtsGateProxy_enter__E                                   
+8000fcc0  ti_sysbios_BIOS_RtsGateProxy_leave__E                                   
+8000fce0  ti_sysbios_BIOS_getCpuFreq__E                                           
+8000fce0  ti_sysbios_family_c64p_TimestampProvider_getFreq__E                     
+8000fce0  xdc_runtime_Timestamp_SupportProxy_getFreq__E                           
+8000fce0  xdc_runtime_Timestamp_getFreq__E                                        
+8000fd00  ti_sysbios_BIOS_linkedWithIncorrectBootLibrary__E                       
+8000fd20  ti_sysbios_BIOS_nullFunc__I                                             
+8000fd40  ti_sysbios_BIOS_setThreadType__E                                        
+8000fd60  ti_sysbios_BIOS_start__E                                                
+8000fd80  ti_sysbios_family_c62_TaskSupport_Module__startupDone__S                
+8000fd80  ti_sysbios_knl_Task_SupportProxy_Module__startupDone__S                 
+8000fda0  ti_sysbios_family_c62_TaskSupport_checkStack__E                         
+8000fda0  ti_sysbios_knl_Task_SupportProxy_checkStack__E                          
+8000fdc0  ti_sysbios_family_c64p_Hwi_Module__startupDone__F                       
+8000fdc0  ti_sysbios_family_c64p_Hwi_Module__startupDone__S                       
+8000fdc0  ti_sysbios_hal_Hwi_HwiProxy_Module__startupDone__S                      
+8000fde0  ti_sysbios_family_c64p_Hwi_Params__init__S                              
+8000fde0  ti_sysbios_hal_Hwi_HwiProxy_Params__init__S                             
+8000fe00  ti_sysbios_family_c64p_Hwi_clearInterrupt__E                            
+8000fe00  ti_sysbios_hal_Hwi_HwiProxy_clearInterrupt__E                           
+8000fe00  ti_sysbios_hal_Hwi_clearInterrupt__E                                    
+8000fe20  ti_sysbios_family_c64p_Hwi_getFunc__E                                   
+8000fe40  ti_sysbios_family_c64p_Hwi_getHandle__E                                 
+8000fe60  ti_sysbios_family_c64p_Hwi_startup__E                                   
+8000fe60  ti_sysbios_hal_Hwi_HwiProxy_startup__E                                  
+8000fe60  ti_sysbios_hal_Hwi_startup__E                                           
+8000fe80  ti_sysbios_family_c64p_Hwi_switchFromBootStack__E                       
+8000fe80  ti_sysbios_hal_Hwi_HwiProxy_switchFromBootStack__E                      
+8000fe80  ti_sysbios_hal_Hwi_switchFromBootStack__E                               
+8000fea0  ti_sysbios_family_c64p_Hwi_unPluggedInterrupt__I                        
+8000fec0  ti_sysbios_family_c64p_TimestampProvider_Module__startupDone__F         
+8000fec0  ti_sysbios_family_c64p_TimestampProvider_Module__startupDone__S         
+8000fec0  xdc_runtime_Timestamp_SupportProxy_Module__startupDone__S               
+8000fee0  ti_sysbios_family_c64p_TimestampProvider_Module_startup__E              
+8000ff00  ti_sysbios_family_c64p_TimestampProvider_get32__E                       
+8000ff00  xdc_runtime_Timestamp_SupportProxy_get32__E                             
+8000ff00  xdc_runtime_Timestamp_get32__E                                          
+8000ff20  ti_sysbios_family_c66_Cache_RTSSynchInv__I                              
+8000ff40  ti_sysbios_family_c66_Cache_RTSSynchWbInv__I                            
+8000ff60  ti_sysbios_family_c66_Cache_RTSSynchWb__I                               
+8000ff80  ti_sysbios_family_c66_Cache_wait__E                                     
+8000ffa0  ti_sysbios_family_c66_Cache_wbInv__E                                    
+8000ffc0  ti_sysbios_family_shared_vayu_TimerSupport_Module__startupDone__F       
+8000ffc0  ti_sysbios_family_shared_vayu_TimerSupport_Module__startupDone__S       
+8000ffc0  ti_sysbios_timers_dmtimer_Timer_TimerSupportProxy_Module__startupDone__S
+8000ffe0  ti_sysbios_family_shared_vayu_TimerSupport_Module_startup__E            
+80010000  ti_sysbios_family_shared_vayu_TimerSupport_enable__E                    
+80010000  ti_sysbios_timers_dmtimer_Timer_TimerSupportProxy_enable__E             
+80010020  ti_sysbios_gates_GateHwi_Instance_init__E                               
+80010040  ti_sysbios_gates_GateHwi_enter__E                                       
+80010060  ti_sysbios_gates_GateHwi_leave__E                                       
+80010080  ti_sysbios_gates_GateHwi_query__E                                       
+80010080  xdc_runtime_Main_Module_GateProxy_query__E                              
+80010080  xdc_runtime_System_Module_GateProxy_query__E                            
+800100a0  ti_sysbios_gates_GateMutex_Instance_finalize__E                         
+800100c0  ti_sysbios_BIOS_RtsGateProxy_query__E                                   
+800100c0  ti_sysbios_gates_GateMutex_query__E                                     
+800100c0  ti_sysbios_heaps_HeapMem_Module_GateProxy_query__E                      
+800100e0  ti_sysbios_hal_Hwi_Module_startup__E                                    
+80010100  ti_sysbios_heaps_HeapMem_Module_GateProxy_enter__E                      
+80010120  ti_sysbios_heaps_HeapMem_Module_GateProxy_leave__E                      
+80010140  ti_sysbios_heaps_HeapMem_isBlocking__E                                  
+80010160  ti_sysbios_knl_Clock_TimerProxy_getMaxTicks__E                          
+80010180  ti_sysbios_knl_Idle_loop__E                                             
+800101a0  ti_sysbios_knl_Queue_Instance_init__E                                   
+800101c0  ti_sysbios_knl_Queue_Object__get__S                                     
+800101e0  ti_sysbios_knl_Queue_destruct                                           
+80010200  ti_sysbios_knl_Queue_empty__E                                           
+80010220  ti_sysbios_knl_Semaphore_Instance_finalize__E                           
+80010240  ti_sysbios_knl_Semaphore_Params__init__S                                
+80010260  ti_sysbios_knl_Swi_disable__E                                           
+80010280  ti_sysbios_knl_Task_disable__E                                          
+800102a0  ti_sysbios_knl_Task_startup__E                                          
+800102c0  ti_sysbios_knl_Clock_TimerProxy_Module__startupDone__S                  
+800102c0  ti_sysbios_timers_dmtimer_Timer_Module__startupDone__F                  
+800102c0  ti_sysbios_timers_dmtimer_Timer_Module__startupDone__S                  
+800102e0  ti_sysbios_timers_dmtimer_Timer_getMaxTicks__E                          
+80010300  xdc_runtime_Error_getSite__E                                            
+80010320  xdc_runtime_Error_raiseX__E                                             
+80010340  xdc_runtime_Gate_enterSystem__E                                         
+80010360  xdc_runtime_Gate_leaveSystem__E                                         
+80010380  xdc_runtime_Memory_HeapProxy_alloc__E                                   
+800103a0  xdc_runtime_Memory_HeapProxy_free__E                                    
+800103c0  xdc_runtime_Memory_calloc__E                                            
+800103e0  xdc_runtime_Memory_free__E                                              
+80010400  xdc_runtime_Memory_getMaxDefaultTypeAlign__E                            
+80010420  xdc_runtime_Startup_exec__I                                             
+80010440  xdc_runtime_Startup_rtsDone__E                                          
+80010460  xdc_runtime_SysMin_ready__E                                             
+80010460  xdc_runtime_System_SupportProxy_ready__E                                
+80010480  xdc_runtime_System_Module_GateProxy_enter__E                            
+800104a0  xdc_runtime_System_Module_GateProxy_leave__E                            
+800104c0  xdc_runtime_System_Module_startup__E                                    
+800104e0  xdc_runtime_System_snprintf_va__E                                       
+800104e0  xdc_runtime_System_snprintf_va__F                                       
+800104e0  xdc_runtime_System_vsnprintf__E                                         
+80010500  xdc_runtime_Text_ropeText__E                                            
+80010520  xdc_runtime_Text_visitRope__I                                           
+80010540  ti_sysbios_heaps_HeapMem_Instance_State_0_buf__A                        
+80011540  ti_sysbios_knl_Task_Instance_State_0_stack__A                           
+80011d40  ti_sysbios_knl_Task_Instance_State_1_stack__A                           
+80013580  xdc_runtime_SysMin_Module_State_0_outbuf__A                             
+80013980  I2cObjects                                                              
+80013b00  parmbuf                                                                 
+80013b08  xdc_runtime_Text_charTab__A                                             
+8001589e  ti_sysbios_family_c64p_EventCombiner_Module__id__C                      
+80015db8  ti_sysbios_family_c66_Cache_marvalues__C                                
+800161b8  xdc_runtime_Text_nodeTab__A                                             
+800163d4  ti_sysbios_family_c64p_EventCombiner_A_invalidEventId__C                
+800163d8  xdc_runtime_Startup_sfxnTab__A                                          
+8001640c  ti_sysbios_family_c64p_Hwi_Object__PARAMS__C                            
+80016468  I2C_defaultTransaction                                                  
+80016490  ti_sysbios_heaps_HeapMem_Module__FXNS__C                                
+800164b8  ti_sysbios_gates_GateHwi_Module__FXNS__C                                
+800164dc  ti_sysbios_gates_GateMutex_Module__FXNS__C                              
+80016500  ti_sysbios_heaps_HeapMem_Object__PARAMS__C                              
+80016524  ti_sysbios_knl_Semaphore_Object__PARAMS__C                              
+80016568  ti_sysbios_family_c64p_Hwi_Object__DESC__C                              
+80016588  ti_sysbios_gates_GateHwi_Object__DESC__C                                
+800165a8  ti_sysbios_gates_GateMutex_Object__DESC__C                              
+800165c8  ti_sysbios_heaps_HeapMem_Object__DESC__C                                
+800165e8  ti_sysbios_knl_Queue_Object__DESC__C                                    
+80016608  ti_sysbios_knl_Semaphore_Object__DESC__C                                
+80016644  ti_sysbios_family_c64p_EventCombiner_E_unpluggedEvent__C                
+80016648  xdc_runtime_Startup_sfxnRts__A                                          
+80016662  ti_sysbios_family_c64p_Exception_Module__id__C                          
+8001667c  ti_sysbios_gates_GateHwi_Object__PARAMS__C                              
+80016694  ti_sysbios_gates_GateMutex_Object__PARAMS__C                            
+800166ac  ti_sysbios_knl_Queue_Object__PARAMS__C                                  
+800166c4  I2C_v1_FxnTable                                                         
+800166d8  I2C_defaultParams                                                       
+800166e8  ti_sysbios_family_c64p_EventCombiner_EVTMASK__C                         
+800166f8  ti_sysbios_knl_Idle_funcList__C                                         
+80016700  xdc_runtime_Startup_firstFxns__A                                        
+80016708  xdc_runtime_Startup_firstFxns__C                                        
+80016710  xdc_runtime_Startup_lastFxns__C                                         
+80016718  ti_sysbios_family_c64p_EventCombiner_Module__diagsEnabled__C            
+8001671c  ti_sysbios_family_c64p_EventCombiner_Module__diagsIncluded__C           
+80016720  ti_sysbios_family_c64p_EventCombiner_Module__diagsMask__C               
+80016724  ti_sysbios_family_c64p_Exception_E_exceptionMax__C                      
+80016728  ti_sysbios_family_c64p_Exception_exceptionHook__C                       
+8001672c  ti_sysbios_family_c64p_Exception_externalHook__C                        
+80016730  ti_sysbios_family_c64p_Exception_internalHook__C                        
+80016734  ti_sysbios_family_c64p_Exception_nmiHook__C                             
+80016738  ti_sysbios_family_c64p_Hwi_E_alreadyDefined__C                          
+8001673c  ti_sysbios_family_c64p_Hwi_E_handleNotFound__C                          
+80016740  ti_sysbios_family_c64p_Hwi_E_invalidIntNum__C                           
+80016744  ti_sysbios_family_c64p_Hwi_LD_end__C                                    
+80016748  ti_sysbios_family_c64p_Hwi_LM_begin__C                                  
+8001674c  ti_sysbios_family_c64p_Hwi_Module__diagsEnabled__C                      
+80016750  ti_sysbios_family_c64p_Hwi_Module__diagsIncluded__C                     
+80016754  ti_sysbios_family_c64p_Hwi_Module__diagsMask__C                         
+80016758  ti_sysbios_family_c64p_Hwi_Module__loggerFxn1__C                        
+8001675c  ti_sysbios_family_c64p_Hwi_Module__loggerFxn8__C                        
+80016760  ti_sysbios_family_c64p_Hwi_Module__loggerObj__C                         
+80016764  ti_sysbios_family_c66_Cache_E_invalidL1CacheSize__C                     
+80016768  ti_sysbios_family_c66_Cache_E_invalidL2CacheSize__C                     
+8001676c  ti_sysbios_family_c66_Cache_atomicBlockSize__C                          
+80016770  ti_sysbios_gates_GateMutex_A_badContext__C                              
+80016774  ti_sysbios_gates_GateMutex_Instance_State_sem__O                        
+80016778  ti_sysbios_gates_GateMutex_Module__diagsEnabled__C                      
+8001677c  ti_sysbios_gates_GateMutex_Module__diagsIncluded__C                     
+80016780  ti_sysbios_gates_GateMutex_Module__diagsMask__C                         
+80016784  ti_sysbios_hal_Hwi_E_stackOverflow__C                                   
+80016788  ti_sysbios_heaps_HeapMem_A_align__C                                     
+8001678c  ti_sysbios_heaps_HeapMem_A_heapSize__C                                  
+80016790  ti_sysbios_heaps_HeapMem_A_invalidFree__C                               
+80016794  ti_sysbios_heaps_HeapMem_A_zeroBlock__C                                 
+80016798  ti_sysbios_heaps_HeapMem_E_memory__C                                    
+8001679c  ti_sysbios_heaps_HeapMem_Module__diagsEnabled__C                        
+800167a0  ti_sysbios_heaps_HeapMem_Module__diagsIncluded__C                       
+800167a4  ti_sysbios_heaps_HeapMem_Module__diagsMask__C                           
+800167a8  ti_sysbios_heaps_HeapMem_Module__gateObj__C                             
+800167ac  ti_sysbios_heaps_HeapMem_Object__count__C                               
+800167b0  ti_sysbios_heaps_HeapMem_reqAlign__C                                    
+800167b4  ti_sysbios_knl_Clock_LM_begin__C                                        
+800167b8  ti_sysbios_knl_Clock_LM_tick__C                                         
+800167bc  ti_sysbios_knl_Clock_LW_delayed__C                                      
+800167c0  ti_sysbios_knl_Clock_Module_State_clockQ__O                             
+800167c4  ti_sysbios_knl_Clock_Module__diagsEnabled__C                            
+800167c8  ti_sysbios_knl_Clock_Module__diagsIncluded__C                           
+800167cc  ti_sysbios_knl_Clock_Module__diagsMask__C                               
+800167d0  ti_sysbios_knl_Clock_Module__loggerFxn1__C                              
+800167d4  ti_sysbios_knl_Clock_Module__loggerFxn2__C                              
+800167d8  ti_sysbios_knl_Clock_Module__loggerObj__C                               
+800167dc  ti_sysbios_knl_Semaphore_A_badContext__C                                
+800167e0  ti_sysbios_knl_Idle_funcList__A                                         
+800167e4  ti_sysbios_knl_Semaphore_A_noEvents__C                                  
+800167e8  ti_sysbios_knl_Semaphore_A_overflow__C                                  
+800167ec  ti_sysbios_knl_Semaphore_A_pendTaskDisabled__C                          
+800167f0  ti_sysbios_knl_Semaphore_Instance_State_pendQ__O                        
+800167f4  ti_sysbios_knl_Semaphore_LM_pend__C                                     
+800167f8  ti_sysbios_knl_Semaphore_LM_post__C                                     
+800167fc  ti_sysbios_knl_Semaphore_Module__diagsEnabled__C                        
+80016800  ti_sysbios_knl_Semaphore_Module__diagsIncluded__C                       
+80016804  ti_sysbios_knl_Semaphore_Module__diagsMask__C                           
+80016808  ti_sysbios_knl_Semaphore_Module__loggerFxn2__C                          
+8001680c  ti_sysbios_knl_Semaphore_Module__loggerFxn4__C                          
+80016810  ti_sysbios_knl_Semaphore_Module__loggerObj__C                           
+80016814  ti_sysbios_knl_Swi_LD_end__C                                            
+80016818  ti_sysbios_knl_Swi_LM_begin__C                                          
+8001681c  ti_sysbios_knl_Swi_LM_post__C                                           
+80016820  ti_sysbios_knl_Swi_Module__diagsEnabled__C                              
+80016824  ti_sysbios_knl_Swi_Module__diagsIncluded__C                             
+80016828  ti_sysbios_knl_Swi_Module__diagsMask__C                                 
+8001682c  ti_sysbios_knl_Swi_Module__loggerFxn1__C                                
+80016830  ti_sysbios_knl_Swi_Module__loggerFxn4__C                                
+80016834  ti_sysbios_knl_Swi_Module__loggerObj__C                                 
+80016838  ti_sysbios_knl_Swi_Object__count__C                                     
+8001683c  ti_sysbios_knl_Task_E_spOutOfBounds__C                                  
+80016840  ti_sysbios_knl_Task_E_stackOverflow__C                                  
+80016844  ti_sysbios_knl_Task_LD_block__C                                         
+80016848  ti_sysbios_knl_Task_LD_exit__C                                          
+8001684c  ti_sysbios_knl_Task_LD_ready__C                                         
+80016850  ti_sysbios_knl_Task_LM_switch__C                                        
+80016854  ti_sysbios_knl_Task_Module_State_inactiveQ__O                           
+80016858  ti_sysbios_knl_Task_Module__diagsEnabled__C                             
+8001685c  ti_sysbios_knl_Task_Module__diagsIncluded__C                            
+80016860  ti_sysbios_knl_Task_Module__diagsMask__C                                
+80016864  ti_sysbios_knl_Task_Module__loggerFxn2__C                               
+80016868  ti_sysbios_knl_Task_Module__loggerFxn4__C                               
+8001686c  ti_sysbios_knl_Task_Module__loggerObj__C                                
+80016870  ti_sysbios_knl_Task_Object__count__C                                    
+80016874  ti_sysbios_knl_Task_allBlockedFunc__C                                   
+80016878  ti_sysbios_knl_Task_numConstructedTasks__C                              
+8001687c  ti_sysbios_timers_dmtimer_Timer_E_cannotSupport__C                      
+80016880  ti_sysbios_timers_dmtimer_Timer_E_freqMismatch__C                       
+80016884  ti_sysbios_timers_dmtimer_Timer_Module__diagsEnabled__C                 
+80016888  ti_sysbios_timers_dmtimer_Timer_Module__diagsIncluded__C                
+8001688c  ti_sysbios_timers_dmtimer_Timer_Module__diagsMask__C                    
+80016890  ti_sysbios_timers_dmtimer_Timer_numTimerDevices__C                      
+80016894  xdc_runtime_Assert_E_assertFailed__C                                    
+80016898  xdc_runtime_Core_A_initializedParams__C                                 
+8001689c  xdc_runtime_Core_Module__diagsEnabled__C                                
+800168a0  xdc_runtime_Core_Module__diagsIncluded__C                               
+800168a4  xdc_runtime_Core_Module__diagsMask__C                                   
+800168a8  xdc_runtime_Error_E_memory__C                                           
+800168ac  xdc_runtime_Error_Module__diagsEnabled__C                               
+800168b0  xdc_runtime_Error_Module__diagsIncluded__C                              
+800168b4  xdc_runtime_Error_Module__diagsMask__C                                  
+800168b8  xdc_runtime_Error_Module__loggerFxn8__C                                 
+800168bc  xdc_runtime_Error_Module__loggerObj__C                                  
+800168c0  xdc_runtime_Error_policyFxn__C                                          
+800168c4  xdc_runtime_Error_policy__C                                             
+800168c8  xdc_runtime_Error_raiseHook__C                                          
+800168cc  xdc_runtime_IGateProvider_Interface__BASE__C                            
+800168d0  xdc_runtime_IHeap_Interface__BASE__C                                    
+800168d4  xdc_runtime_IModule_Interface__BASE__C                                  
+800168d8  xdc_runtime_Log_L_error__C                                              
+800168dc  xdc_runtime_Memory_defaultHeapInstance__C                               
+800168e0  xdc_runtime_Startup_execImpl__C                                         
+800168e4  xdc_runtime_Startup_maxPasses__C                                        
+800168e8  xdc_runtime_Startup_sfxnRts__C                                          
+800168ec  xdc_runtime_Startup_sfxnTab__C                                          
+800168f0  xdc_runtime_SysMin_bufSize__C                                           
+800168f4  xdc_runtime_SysMin_outputFunc__C                                        
+800168f8  xdc_runtime_System_Module__gateObj__C                                   
+800168fc  xdc_runtime_System_abortFxn__C                                          
+80016900  xdc_runtime_System_exitFxn__C                                           
+80016904  xdc_runtime_System_extendFxn__C                                         
+80016908  xdc_runtime_System_maxAtexitHandlers__C                                 
+8001690c  xdc_runtime_Text_charTab__C                                             
+80016910  xdc_runtime_Text_nameEmpty__C                                           
+80016914  xdc_runtime_Text_nameStatic__C                                          
+80016918  xdc_runtime_Text_nameUnknown__C                                         
+8001691c  xdc_runtime_Text_nodeTab__C                                             
+80016920  xdc_runtime_Text_visitRopeFxn__C                                        
+80016924  ti_sysbios_family_c64p_Exception_useInternalBuffer__C                   
+80016926  ti_sysbios_family_c64p_Hwi_Module__id__C                                
+80016928  ti_sysbios_family_c64p_Hwi_Module__loggerDefined__C                     
+8001692a  ti_sysbios_family_c66_Cache_Module__id__C                               
+8001692c  ti_sysbios_family_c66_Cache_registerRTSSynch__C                         
+8001692e  ti_sysbios_gates_GateMutex_Module__id__C                                
+80016930  ti_sysbios_hal_Hwi_Module__id__C                                        
+80016932  ti_sysbios_heaps_HeapMem_Module__id__C                                  
+80016934  ti_sysbios_knl_Clock_Module__id__C                                      
+80016936  ti_sysbios_knl_Clock_Module__loggerDefined__C                           
+80016938  ti_sysbios_knl_Semaphore_Module__id__C                                  
+8001693a  ti_sysbios_knl_Semaphore_Module__loggerDefined__C                       
+8001693c  ti_sysbios_knl_Swi_Module__id__C                                        
+8001693e  ti_sysbios_knl_Swi_Module__loggerDefined__C                             
+80016940  ti_sysbios_knl_Task_Module__id__C                                       
+80016942  ti_sysbios_knl_Task_Module__loggerDefined__C                            
+80016944  ti_sysbios_timers_dmtimer_Timer_Module__id__C                           
+80016946  ti_sysbios_timers_dmtimer_Timer_checkFrequency__C                       
+80016948  ti_sysbios_timers_dmtimer_Timer_startupNeeded__C                        
+8001694a  xdc_runtime_Core_Module__id__C                                          
+8001694c  xdc_runtime_Error_Module__loggerDefined__C                              
+8001694e  xdc_runtime_Error_maxDepth__C                                           
+80016950  xdc_runtime_Main_Module__id__C                                          
+80016952  xdc_runtime_Memory_Module__id__C                                        
+80016954  xdc_runtime_SysMin_flushAtExit__C                                       
+80016956  xdc_runtime_Text_charCnt__C                                             
+80016958  xdc_runtime_Text_isLoaded__C                                            
+8001695a  xdc_runtime_Text_registryModsLastId__C                                  
+8001695c  xdc_runtime_Text_unnamedModsLastId__C                                   
+80016960  _stack                                                                  
+80017960  __TI_STACK_END                                                          
+80017960  ti_sysbios_family_c64p_EventCombiner_Module__state__V                   
+80017d60  i2cInitCfg                                                              
+80017e28  ti_sysbios_timers_dmtimer_Timer_Module_State_0_device__A                
+80017ee8  ti_sysbios_knl_Task_Object__table__V                                    
+80017fa0  I2C_config                                                              
+80018048  ti_sysbios_knl_Swi_Module_State_0_readyQ__A                             
+800180c8  ti_sysbios_knl_Task_Module_State_0_readyQ__A                            
+80018148  ti_sysbios_timers_dmtimer_Timer_Module_State_0_intFreqs__A              
+800181c8  ti_sysbios_family_c64p_Hwi_Module__state__V                             
+80018234  _lock                                                                   
+80018238  ti_sysbios_timers_dmtimer_Timer_Object__table__V                        
+80018298  ti_sysbios_knl_Task_Module__state__V                                    
+800182e0  ti_sysbios_gates_GateMutex_Object__table__V                             
+80018320  ti_sysbios_timers_dmtimer_Timer_Module_State_0_handles__A               
+80018360  gOsal_HwAttrs                                                           
+80018390  ti_sysbios_family_c64p_Exception_Module__state__V                       
+800183c0  ti_sysbios_family_c64p_Hwi_Object__table__V                             
+800183f0  ti_sysbios_knl_Swi_Object__table__V                                     
+80018420  ti_sysbios_knl_Clock_Module__state__V                                   
+8001844c  ti_sysbios_BIOS_Module__state__V                                        
+80018470  ti_sysbios_knl_Clock_Object__table__V                                   
+80018490  xdc_runtime_Error_IgnoreBlock                                           
+800184b0  xdc_runtime_System_Module_State_0_atexitHandlers__A                     
+800184d0  ti_sysbios_knl_Swi_Module__state__V                                     
+800184ec  _unlock                                                                 
+800184f0  ti_sysbios_heaps_HeapMem_Object__table__V                               
+80018508  ti_sysbios_timers_dmtimer_Timer_Module__state__V                        
+8001851c  xdc_runtime_Memory_Module__state__V                                     
+80018520  ti_sysbios_hal_Hwi_Object__table__V                                     
+80018530  __TI_cleanup_ptr                                                        
+80018534  __TI_dtors_ptr                                                          
+80018538  __TI_enable_exit_profile_output                                         
+8001853c  xdc_runtime_SysMin_Module__state__V                                     
+80018548  ti_sysbios_family_c64p_Hwi_Module__root__V                              
+80018550  ti_sysbios_gates_GateHwi_Module__root__V                                
+80018558  ti_sysbios_gates_GateMutex_Module__root__V                              
+80018560  ti_sysbios_heaps_HeapMem_Module__root__V                                
+80018568  ti_sysbios_knl_Queue_Module__root__V                                    
+80018570  ti_sysbios_knl_Semaphore_Module__root__V                                
+80018578  xdc_runtime_Registry_Module__state__V                                   
+80018580  xdc_runtime_Startup_Module__state__V                                    
+80018588  xdc_runtime_System_Module__state__V                                     
+80018590  ti_sysbios_gates_GateHwi_Object__table__V                               
+80018594  xdc_runtime_Error_Module__state__V                                      
+80018598  ti_sysbios_knl_Task_Module_State_0_idleTask__A                          
+800185a0  __CIOBUF_                                                               
+800186c0  __TI_STATIC_BASE                                                        
+800186c0  probka                                                                  
+800186c4  gOsalSemAllocCnt                                                        
+800186c8  gOsalSemPeak                                                            
+800186cc  gOsalTimerAllocCnt                                                      
+800186d0  gOsalTimerPeak                                                          
+800186d4  gOsalHwiAllocCnt                                                        
+800186d8  gOsalHwiPeak                                                            
+800186e0  task0                                                                   
+800186e4  hwi13                                                                   
+800186e8  clock0                                                                  
+80018800  ti_sysbios_family_c64p_Hwi0                                             
+80018800  ti_sysbios_family_c64p_Hwi_int0                                         
+80018820  ti_sysbios_family_c64p_Hwi_int1                                         
+80018840  ti_sysbios_family_c64p_Hwi_int2                                         
+80018860  ti_sysbios_family_c64p_Hwi_int3                                         
+80018880  ti_sysbios_family_c64p_Hwi_int4                                         
+800188a0  ti_sysbios_family_c64p_Hwi_int5                                         
+800188c0  ti_sysbios_family_c64p_Hwi_int6                                         
+800188e0  ti_sysbios_family_c64p_Hwi_int7                                         
+80018900  ti_sysbios_family_c64p_Hwi_int8                                         
+80018920  ti_sysbios_family_c64p_Hwi_int9                                         
+80018940  ti_sysbios_family_c64p_Hwi_int10                                        
+80018960  ti_sysbios_family_c64p_Hwi_int11                                        
+80018980  ti_sysbios_family_c64p_Hwi_int12                                        
+800189a0  ti_sysbios_family_c64p_Hwi_int13                                        
+800189c0  ti_sysbios_family_c64p_Hwi_int14                                        
+800189e0  ti_sysbios_family_c64p_Hwi_int15                                        
+8001933c  __TI_Handler_Table_Base                                                 
+80019344  __TI_Handler_Table_Limit                                                
+80019348  __TI_CINIT_Base                                                         
+80019370  __TI_CINIT_Limit                                                        
+ffffffff  __TI_pprof_out_hndl                                                     
+ffffffff  __TI_prof_data_size                                                     
+ffffffff  __TI_prof_data_start                                                    
+ffffffff  __binit__                                                               
+ffffffff  __c_args__                                                              
+ffffffff  binit                                                                   
+UNDEFED   __TI_INITARRAY_Base                                                     
+UNDEFED   __TI_INITARRAY_Limit                                                    
+UNDEFED   __TI_TLS_INIT_Base                                                      
+UNDEFED   __TI_TLS_INIT_Limit                                                     
+
+[687 symbols]
