@@ -11,8 +11,13 @@
 
 #include "codec/codec_v1_0.h"
 
-int probka;
+#define N_FFO 512;
+#define Nmaska 511;
 
+int probka, N;
+
+short xs[N_FFT];
+short a, n;
 int main(void)
 {
     Pins_config();
@@ -30,6 +35,9 @@ void zegar_cykl()
 void przerwanie_rcv()
 {
     probka = Read_mcasp1_rcv();
+    xs[n] = (short)probka;
+    n++; n &= Nmaska;
+    
 
     Write_mcasp1_xmt(probka);
     Restart_mcasp1_if_error(); // This must be the last line of the ISR
@@ -39,6 +47,7 @@ void pierwszy_task(UArg arg0, UArg arg1)
 {
    //printf("Start pierwszego zadania\n");
    Config_i2c_and_codec();
+   n=0;
 
    Config_and_start_mcasp1();    // Keep these 4 lines together
    Clock_start(clock0);   // Comment out this line to disable the Clock
