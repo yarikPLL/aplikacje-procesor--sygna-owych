@@ -11,13 +11,19 @@
 
 #include "codec/codec_v1_0.h"
 
+#include "fft/utility.h"
+#include "fft/utility.c"
+#include "fft/DSPF_sp_cfftr2_dit.h"
+#include "fft/DSPF_sp_cfftr2_dit.c"
+
 #define N_FFT 512
 #define Nmaska 511
+#define odrzuc 2 
 
 int probka, N;
 
 short xs[N_FFT];
-short a, n;
+short a, n, cofnij;
 int main(void)
 {
     Pins_config();
@@ -37,9 +43,16 @@ void przerwanie_rcv()
     probka = Read_mcasp1_rcv();
     xs[n] = (short)probka;
     n++; n &= Nmaska;
-    if (n==0)
+    if (cofnij && (n == odrzuc))
     {
-        a=1;
+        n = 0;
+        cofnij = 0;
+    }
+    else if (n == 0)
+    {
+        n = 0;
+        cofnij = 1;
+        a = 1;
     }
 
     Write_mcasp1_xmt(probka);

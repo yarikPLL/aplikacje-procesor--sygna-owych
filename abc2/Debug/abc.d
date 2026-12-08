@@ -177,6 +177,17 @@ abc.obj: ../codec/codec_v1_0.h
 abc.obj: C:/ti/processor_sdk_rtos_am57xx_11_01_00_00/pdk_am57xx_1_0_21/packages/ti/drv/i2c/I2C.h
 abc.obj: C:/ti/ti-cgt-c6000_8.3.15/include/stdbool.h
 abc.obj: C:/ti/processor_sdk_rtos_am57xx_11_01_00_00/pdk_am57xx_1_0_21/packages/ti/csl/hw_types.h
+abc.obj: ../fft/utility.h
+abc.obj: ../fft/utility.c
+abc.obj: C:/ti/ti-cgt-c6000_8.3.15/include/math.h
+abc.obj: C:/ti/ti-cgt-c6000_8.3.15/include/elfnames.h
+abc.obj: C:/ti/ti-cgt-c6000_8.3.15/include/abi_prefix.h
+abc.obj: C:/ti/ti-cgt-c6000_8.3.15/include/_bsdmath.h
+abc.obj: C:/ti/ti-cgt-c6000_8.3.15/include/machine/_limits.h
+abc.obj: C:/ti/ti-cgt-c6000_8.3.15/include/mathf.h
+abc.obj: C:/ti/ti-cgt-c6000_8.3.15/include/mathl.h
+abc.obj: ../fft/DSPF_sp_cfftr2_dit.h
+abc.obj: ../fft/DSPF_sp_cfftr2_dit.c
 
 ../abc.c:
 
@@ -531,4 +542,26 @@ C:/ti/processor_sdk_rtos_am57xx_11_01_00_00/pdk_am57xx_1_0_21/packages/ti/drv/i2
 C:/ti/ti-cgt-c6000_8.3.15/include/stdbool.h:
 
 C:/ti/processor_sdk_rtos_am57xx_11_01_00_00/pdk_am57xx_1_0_21/packages/ti/csl/hw_types.h:
+
+../fft/utility.h:
+
+../fft/utility.c:
+
+C:/ti/ti-cgt-c6000_8.3.15/include/math.h:
+
+C:/ti/ti-cgt-c6000_8.3.15/include/elfnames.h:
+
+C:/ti/ti-cgt-c6000_8.3.15/include/abi_prefix.h:
+
+C:/ti/ti-cgt-c6000_8.3.15/include/_bsdmath.h:
+
+C:/ti/ti-cgt-c6000_8.3.15/include/machine/_limits.h:
+
+C:/ti/ti-cgt-c6000_8.3.15/include/mathf.h:
+
+C:/ti/ti-cgt-c6000_8.3.15/include/mathl.h:
+
+../fft/DSPF_sp_cfftr2_dit.h:
+
+../fft/DSPF_sp_cfftr2_dit.c:
 
