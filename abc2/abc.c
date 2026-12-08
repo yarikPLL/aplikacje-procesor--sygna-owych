@@ -11,7 +11,7 @@
 
 #include "codec/codec_v1_0.h"
 
-#define N_FFO 512;
+#define N_FFT 512;
 #define Nmaska 511;
 
 int probka, N;
