@@ -2,14 +2,14 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "abc",
+            "name": "spectrum-analyzer",
             "type": "ccs-debug",
             "request": "launch",
             "projectInfo": {
-                "name": "abc",
-                "resourceId": "/abc"
+                "name": "spectrum-analyzer",
+                "resourceId": "/spectrum-analyzer"
             },
-            "targetConfiguration": "${workspaceFolder}/abc/targetConfigs/IDK_AM572X.ccxml",
+            "targetConfiguration": "${workspaceFolder}/spectrum-analyzer/targetConfigs/IDK_AM572X.ccxml",
             "connections": [
                 {
                     "name": "Texas Instruments XDS2xx USB Debug Probe",

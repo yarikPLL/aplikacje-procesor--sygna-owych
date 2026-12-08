@@ -1,0 +1,11 @@
+# Artefakty buildu CCS / XDCtools (generowane przy każdej kompilacji)
+spectrum-analyzer/Debug/
+spectrum-analyzer/Release/
+
+# Źródła SYS/BIOS generowane przez konfigurację XDC (BIOS custom build)
+spectrum-analyzer/src/
+
+# Pliki pomocnicze generowane przez CCS
+spectrum-analyzer/.xdchelp
+spectrum-analyzer/.clangd
+spectrum-analyzer/.launches/
