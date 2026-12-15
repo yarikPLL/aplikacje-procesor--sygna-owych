@@ -1,7 +1,7 @@
 ******************************************************************************
                TMS320C6x Linker PC v8.3.15                     
 ******************************************************************************
->> Linked Tue Dec 15 14:30:58 2026
+>> Linked Tue Dec 15 14:51:43 2026
 
 OUTPUT FILE NAME:   <abc.out>
 ENTRY POINT SYMBOL: "_c_int00"  address: 8000fac0
@@ -60,10 +60,10 @@ section   page    origin      length       input sections
                   800266e0    00000004     (.common:k_b)
                   800266e4    00000004     (.common:k_c)
                   800266e8    00000004     (.common:probka)
-                  800266ec    00000004     (.common:s3)
-                  800266f0    00000004     (.common:s4)
-                  800266f4    00000004     (.common:sh)
-                  800266f8    00000004     (.common:sp)
+                  800266ec    00000004     (.common:s1)
+                  800266f0    00000004     (.common:s2)
+                  800266f4    00000004     (.common:s3)
+                  800266f8    00000004     (.common:spp)
                   800266fc    00000002     (.common:a)
                   800266fe    00000002     (.common:cofnij)
                   80026700    00000002     (.common:n)
@@ -445,23 +445,23 @@ xdc.meta   0    80000000    000000d8     COPY SECTION
                   80017440    00001000     (.common:xz2)
                   80018440    00001000     abc_pe66.oe66 (.far:taskStackSection)
                   80019440    00000b40     ti.osal.ae66 : SemaphoreP_tirtos.oe66 (.far:gOsalSemPTiRtosPool$0)
-                  80019f80    00000800     (.common:ampz)
-                  8001a780    00000800     (.common:dbz)
-                  8001af80    00000800     (.common:okno)
-                  8001b780    00000800     (.common:okno3)
-                  8001bf80    00000800     (.common:okno4)
-                  8001c780    00000800     (.common:xok)
-                  8001cf80    00000800     (.common:xok3)
-                  8001d780    00000800     (.common:xok4)
+                  80019f80    00000800     (.common:amp1z)
+                  8001a780    00000800     (.common:db1z)
+                  8001af80    00000800     (.common:okno1)
+                  8001b780    00000800     (.common:okno2)
+                  8001bf80    00000800     (.common:okno3)
+                  8001c780    00000800     (.common:xok1)
+                  8001cf80    00000800     (.common:xok2)
+                  8001d780    00000800     (.common:xok3)
                   8001df80    00000800     (.common:xpr)
                   8001e780    00000500                  : HwiP_tirtos.oe66 (.far:gOsalHwiPTiRtosPool$0)
-                  8001ec80    00000400     (.common:amp)
-                  8001f080    00000400     (.common:amp3)
-                  8001f480    00000400     (.common:amp4)
+                  8001ec80    00000400     (.common:amp1)
+                  8001f080    00000400     (.common:amp2)
+                  8001f480    00000400     (.common:amp3)
                   8001f880    00000400     (.common:ampp)
-                  8001fc80    00000400     (.common:db)
-                  80020080    00000400     (.common:db3)
-                  80020480    00000400     (.common:db4)
+                  8001fc80    00000400     (.common:db1)
+                  80020080    00000400     (.common:db2)
+                  80020480    00000400     (.common:db3)
                   80020880    00000400     (.common:dbp)
                   80020c80    00000400     (.common:faza)
                   80021080    00000400     (.common:xdc_runtime_SysMin_Module_State_0_outbuf__A)
@@ -1013,11 +1013,11 @@ ffffffff  __c_args__
 800264cc  _unlock                                                                 
 800266fc  a                                                                       
 80012b40  abort                                                                   
-8001ec80  amp                                                                     
-8001f080  amp3                                                                    
-8001f480  amp4                                                                    
+8001ec80  amp1                                                                    
+80019f80  amp1z                                                                   
+8001f080  amp2                                                                    
+8001f480  amp3                                                                    
 8001f880  ampp                                                                    
-80019f80  ampz                                                                    
 8000a780  atan                                                                    
 8000bf80  atan2                                                                   
 8000bf80  atan2l                                                                  
@@ -1028,11 +1028,11 @@ ffffffff  binit
 8000e1e0  copy_in                                                                 
 80007020  cos                                                                     
 80007020  cosl                                                                    
-8001fc80  db                                                                      
-80020080  db3                                                                     
-80020480  db4                                                                     
+8001fc80  db1                                                                     
+8001a780  db1z                                                                    
+80020080  db2                                                                     
+80020480  db3                                                                     
 80020880  dbp                                                                     
-8001a780  dbz                                                                     
 80001168  digit_reverse                                                           
 8002652c  errno                                                                   
 8000e8c0  exit                                                                    
@@ -1064,20 +1064,20 @@ ffffffff  binit
 8000fca0  modf                                                                    
 8000fca0  modfl                                                                   
 80026700  n                                                                       
-8001af80  okno                                                                    
-8001b780  okno3                                                                   
-8001bf80  okno4                                                                   
+8001af80  okno1                                                                   
+8001b780  okno2                                                                   
+8001bf80  okno3                                                                   
 80021a00  parmbuf                                                                 
 80001e34  pierwszy_task                                                           
 800266e8  probka                                                                  
 80001638  przerwanie_rcv                                                          
-800266ec  s3                                                                      
-800266f0  s4                                                                      
+800266ec  s1                                                                      
+800266f0  s2                                                                      
+800266f4  s3                                                                      
 80026702  scale_mode                                                              
-800266f4  sh                                                                      
 80008100  sin                                                                     
 80008100  sinl                                                                    
-800266f8  sp                                                                      
+800266f8  spp                                                                     
 8000c880  sqrt                                                                    
 8000c880  sqrtl                                                                   
 80026720  task0                                                                   
@@ -1615,9 +1615,9 @@ ffffffff  binit
 80012e00  xdc_runtime_Timestamp_get32__E                                          
 80012be0  xdc_runtime_Timestamp_getFreq__E                                        
 80013440  xf                                                                      
-8001c780  xok                                                                     
-8001cf80  xok3                                                                    
-8001d780  xok4                                                                    
+8001c780  xok1                                                                    
+8001cf80  xok2                                                                    
+8001d780  xok3                                                                    
 8001df80  xpr                                                                     
 80021480  xs                                                                      
 80017440  xz2                                                                     
@@ -2064,22 +2064,22 @@ address   name
 80017440  xz2                                                                     
 80018440  ti_sysbios_knl_Task_Instance_State_0_stack__A                           
 80018c40  ti_sysbios_knl_Task_Instance_State_1_stack__A                           
-80019f80  ampz                                                                    
-8001a780  dbz                                                                     
-8001af80  okno                                                                    
-8001b780  okno3                                                                   
-8001bf80  okno4                                                                   
-8001c780  xok                                                                     
-8001cf80  xok3                                                                    
-8001d780  xok4                                                                    
+80019f80  amp1z                                                                   
+8001a780  db1z                                                                    
+8001af80  okno1                                                                   
+8001b780  okno2                                                                   
+8001bf80  okno3                                                                   
+8001c780  xok1                                                                    
+8001cf80  xok2                                                                    
+8001d780  xok3                                                                    
 8001df80  xpr                                                                     
-8001ec80  amp                                                                     
-8001f080  amp3                                                                    
-8001f480  amp4                                                                    
+8001ec80  amp1                                                                    
+8001f080  amp2                                                                    
+8001f480  amp3                                                                    
 8001f880  ampp                                                                    
-8001fc80  db                                                                      
-80020080  db3                                                                     
-80020480  db4                                                                     
+8001fc80  db1                                                                     
+80020080  db2                                                                     
+80020480  db3                                                                     
 80020880  dbp                                                                     
 80020c80  faza                                                                    
 80021080  xdc_runtime_SysMin_Module_State_0_outbuf__A                             
@@ -2336,10 +2336,10 @@ address   name
 800266e0  k_b                                                                     
 800266e4  k_c                                                                     
 800266e8  probka                                                                  
-800266ec  s3                                                                      
-800266f0  s4                                                                      
-800266f4  sh                                                                      
-800266f8  sp                                                                      
+800266ec  s1                                                                      
+800266f0  s2                                                                      
+800266f4  s3                                                                      
+800266f8  spp                                                                     
 800266fc  a                                                                       
 800266fe  cofnij                                                                  
 80026700  n                                                                       

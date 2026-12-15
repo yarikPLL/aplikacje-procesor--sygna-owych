@@ -1,4 +1,4 @@
-xok14/*
+/*
  * abc.c
  *
  *  Created on:
@@ -13,8 +13,8 @@ xok14/*
 
 #include "fft/utility.h"
 #include "fft/utility.c"
-#include "fft/DsppF_spp_cfftr2_dit.h"
-#include "fft/DsppF_spp_cfftr2_dit.c"
+#include "fft/DSPF_sp_cfftr2_dit.h"
+#include "fft/DSPF_sp_cfftr2_dit.c"
 
 #define N_FFT 512
 #define Nmaska 511
@@ -24,10 +24,10 @@ xok14/*
 
 int probka, N;
 
-s1ort xs[N_FFT];
-s1ort a, n, cofnij;
+short xs[N_FFT];
+short a, n, cofnij;
 
-s1ort scale_mode;       // skala widma (zmieniac w Watch): 1 - max okna = 1, 2 - wolty
+short scale_mode;       // skala widma (zmieniac w Watch): 1 - max okna = 1, 2 - wolty
 
 float okno1[N_FFT];      // okno1 Hanninga
 float okno2[N_FFT];     // okno1 Blackmana-Harrisa (4 skladniki)
@@ -69,7 +69,7 @@ int main(void)
 
 void zegar_cykl()
 {
-    Restart_mcaspp1_if_error();
+    Restart_mcasp1_if_error();
 }
 
 void widmo(float *x, int nn, float skala, float *am, float *fz)
@@ -80,7 +80,7 @@ void widmo(float *x, int nn, float skala, float *am, float *fz)
         xf[2*i]   = x[i];
         xf[2*i+1] = 0;
     }
-    DsppF_spp_cfftr2_dit(xf, wf, nn);
+    DSPF_sp_cfftr2_dit(xf, wf, nn);
     bit_rev(xf, nn);                        // wynik FFT jest w kolejnosci bit-reverse
     for (i = 0; i < nn/2; i++)
     {
@@ -93,8 +93,8 @@ void przerwanie_rcv()
 {
     int i, kmax, kmax2, eps;
     float kp, kh, k3, k4, alfa, delta;
-    probka = Read_mcaspp1_rcv();
-    xs[n] = (s1ort)probka;
+    probka = Read_mcasp1_rcv();
+    xs[n] = (short)probka;
     n++; n &= Nmaska;
     if (cofnij && (n == odrzuc))
     {
@@ -168,8 +168,8 @@ void przerwanie_rcv()
         a = 1;                              // breakpoint tu: wszystkie wektory z tego samego bloku
     }
 
-    Write_mcaspp1_xmt(probka);
-    Restart_mcaspp1_if_error(); // This must be the last line of the ISR
+    Write_mcasp1_xmt(probka);
+    Restart_mcasp1_if_error(); // This must be the last line of the ISR
 }
 
 void pierwszy_task(UArg arg0, UArg arg1)
@@ -196,7 +196,7 @@ void pierwszy_task(UArg arg0, UArg arg1)
    bit_rev(wf, N_FFT);         // w kolejnosci bit-reverse (N_FFT zespp.)
    scale_mode = 2;
 
-   Config_and_start_mcaspp1();    // Keep these 4 lines together
+   Config_and_start_mcasp1();    // Keep these 4 lines together
    Clock_start(clock0);   // Comment out this line to disable the Clock
    Hwi_enableInterrupt(13);
     while(1)
