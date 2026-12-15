@@ -182,7 +182,7 @@ void pierwszy_task(UArg arg0, UArg arg1)
    }
    tw_genr2fft(wf, 2*N_FFT);   // wspolczynniki obrotu dla 2*N_FFT, raz
    bit_rev(wf, N_FFT);         // w kolejnosci bit-reverse (N_FFT zesp.)
-   scale_mode = 1;
+   scale_mode = 2;
 
    Config_and_start_mcasp1();    // Keep these 4 lines together
    Clock_start(clock0);   // Comment out this line to disable the Clock
