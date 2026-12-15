@@ -31,11 +31,13 @@ short scale_mode;       // skala widma (zmieniac w Watch): 1 - max okna = 1, 2 -
 
 float okno[N_FFT];      // okno Hanninga
 float okno3[N_FFT];     // okno Blackmana-Harrisa (4 skladniki)
-float sp, sh, s3;       // sumy probek okien: prostokatne, Hanninga, B-H
+float okno4[N_FFT];     // okno Hamminga (z literatury, Harris 1978)
+float sp, sh, s3, s4;   // sumy probek okien: prostokatne, Hanninga, B-H, Hamminga
 
 float xpr[N_FFT];       // sygnal, okno prostokatne
 float xok[N_FFT];       // sygnal zokienkowany oknem Hanninga
 float xok3[N_FFT];      // sygnal zokienkowany oknem Blackmana-Harrisa
+float xok4[N_FFT];      // sygnal zokienkowany oknem Hamminga
 float xz2[2*N_FFT];     // sygnal z oknem Hanninga + N_FFT zer (do wykresu nr 5)
 
 float xf[4*N_FFT];      // bufor FFT (re, im) dla max 2*N_FFT punktow
@@ -44,10 +46,12 @@ float wf[2*N_FFT];      // wspolczynniki obrotu FFT dla 2*N_FFT (dla N_FFT te sa
 float ampp[N_FFT/2];    // widmo amplitudowe, okno prostokatne
 float amp[N_FFT/2];     // widmo amplitudowe, okno Hanninga
 float amp3[N_FFT/2];    // widmo amplitudowe, okno Blackmana-Harrisa
+float amp4[N_FFT/2];    // widmo amplitudowe, okno Hamminga
 float ampz[N_FFT];      // widmo amplitudowe, Hanning + zera (2*N_FFT pkt, prazki co 1/2)
 float dbp[N_FFT/2];     // to samo w dB (wykres nr 3)
 float db[N_FFT/2];
 float db3[N_FFT/2];
+float db4[N_FFT/2];
 float dbz[N_FFT];
 float faza[N_FFT/2];    // charakterystyka fazowa (okno Hanninga) [rad]
 
@@ -88,7 +92,7 @@ void widmo(float *x, int nn, float skala, float *am, float *fz)
 void przerwanie_rcv()
 {
     int i, kmax, kmax2, eps;
-    float kp, kh, k3, alfa, delta;
+    float kp, kh, k3, k4, alfa, delta;
     probka = Read_mcasp1_rcv();
     xs[n] = (short)probka;
     n++; n &= Nmaska;
@@ -106,6 +110,7 @@ void przerwanie_rcv()
             xpr[i]  = xs[i];                // okno prostokatne
             xok[i]  = xs[i] * okno[i];      // zokienkowanie: Hanning
             xok3[i] = xs[i] * okno3[i];     // zokienkowanie: Blackman-Harris
+            xok4[i] = xs[i] * okno4[i];     // zokienkowanie: Hamming
             xz2[i]  = xok[i];               // druga polowa xz2 to zera
         }
         if (scale_mode == 2)                // wolty: 2*V/LSB / suma okna
@@ -113,15 +118,18 @@ void przerwanie_rcv()
             kp = 2*vlsb/sp;
             kh = 2*vlsb/sh;
             k3 = 2*vlsb/s3;
+            k4 = 2*vlsb/s4;
         }
         else
         {
             kp = 1;
             kh = 1;
             k3 = 1;
+            k4 = 1;
         }
         widmo(xpr,  N_FFT,   kp, ampp, 0);
         widmo(xok3, N_FFT,   k3, amp3, 0);
+        widmo(xok4, N_FFT,   k4, amp4, 0);
         widmo(xz2,  2*N_FFT, kh, ampz, 0);
         widmo(xok,  N_FFT,   kh, amp,  faza);
         for (i = 0; i < N_FFT/2; i++)       // dB wzgledem 1 (skala 1) lub 1 V (skala 2)
@@ -129,6 +137,7 @@ void przerwanie_rcv()
             dbp[i] = 20*log10(ampp[i] + 1e-12);
             db[i]  = 20*log10(amp[i]  + 1e-12);
             db3[i] = 20*log10(amp3[i] + 1e-12);
+            db4[i] = 20*log10(amp4[i] + 1e-12);
         }
         for (i = 0; i < N_FFT; i++)
         {
@@ -173,12 +182,15 @@ void pierwszy_task(UArg arg0, UArg arg1)
    sp = N_FFT;
    sh = 0;
    s3 = 0;
+   s4 = 0;
    for (i = 0; i < N_FFT; i++)
    {
        okno[i]  = 0.5 - 0.5*cos(2*PI*i/N_FFT);   // okno Hanninga (okresowe)
        okno3[i] = 0.35875 - 0.48829*cos(2*PI*i/N_FFT) + 0.14128*cos(4*PI*i/N_FFT) - 0.01168*cos(6*PI*i/N_FFT);
        sh += okno[i];
+       okno4[i] = 0.54 - 0.46*cos(2*PI*i/N_FFT);  // okno Hamminga (okresowe)
        s3 += okno3[i];
+       s4 += okno4[i];
    }
    tw_genr2fft(wf, 2*N_FFT);   // wspolczynniki obrotu dla 2*N_FFT, raz
    bit_rev(wf, N_FFT);         // w kolejnosci bit-reverse (N_FFT zesp.)
